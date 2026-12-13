@@ -232,10 +232,9 @@ nav.open{display:block}nav a{display:block;font-size:17px;padding:12px 0}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 
 /* From the morning cloud bank to the night sky */
-:root{--haze:#eef7ff;--float:cubic-bezier(.2,.8,.2,1)}
-body{background:var(--haze)}
-main{isolation:isolate;overflow:clip;position:relative;background:radial-gradient(ellipse 75% 21% at 109% 35%,#b5ddff99,transparent),radial-gradient(ellipse 52% 23% at -10% 47%,#ffe4cfb0,transparent),radial-gradient(ellipse 80% 22% at 80% 83%,#b4d7ff70,transparent),linear-gradient(var(--haze) 32%,#fffaf6 54%,#eff5ff 75%,var(--haze))}
-main:before{content:'';position:absolute;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(#47709821 .85px,transparent 1.15px) center top / 21px 21px;mask-image:linear-gradient(transparent 8%,black 32%,transparent 53%,black 80%,transparent)}
+:root{--haze:#99c9f8;--day:#88c6ff;--midnight:#07132e;--float:cubic-bezier(.2,.8,.2,1)}
+body,main{background:var(--midnight)}
+main{isolation:isolate;overflow:clip;position:relative}
 .hero:after{content:'';position:absolute;inset:auto 0 0;height:14%;pointer-events:none;background:linear-gradient(transparent,var(--haze))}
 .sky:after{background:linear-gradient(112deg,#eef8ff6b 0%,#d1ebff52 40%,transparent 74%);z-index:0}
 .sky noscript img{position:absolute;width:100%;height:100%;inset:0}
@@ -254,7 +253,7 @@ main:before{content:'';position:absolute;inset:0;pointer-events:none;z-index:-1;
 .plan.featured{background:linear-gradient(145deg,#dcf1ffed,#b2dbff 72%,#cde9ff);box-shadow:inset 0 0 0 1px white,0 14px 48px -16px #2560a32e}
 .featured:before{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(#c0e0ff00 45%,#c0e0ffc7),url(luma26/clouds.webp) right bottom/cover no-repeat;opacity:.5;mask-image:linear-gradient(145deg,transparent 47%,black 94%)}
 .featured>*{position:relative}
-.plan:not(.featured) .pill,.rows button svg{background:#e6f1fc}
+.plan:not(.featured) .pill{background:#c9e6ff;box-shadow:inset 0 0 0 1px #98bfe880}.rows button svg{background:#e6f1fc}
 .plan-name span{white-space:nowrap;border-radius:24px;padding:4px 10px;background:#d9ecff94}
 .featured .plan-name span{background:#fff9}
 .rows button{border-color:#a6bfd57a}
@@ -266,8 +265,8 @@ main:before{content:'';position:absolute;inset:0;pointer-events:none;z-index:-1;
 .preview img{transform:rotateX(6deg) rotateY(-7deg) rotateZ(-3deg);transition:transform .65s var(--float),box-shadow .6s}
 .case:nth-child(2) img{transform:rotateX(6deg) rotateY(7deg) rotateZ(3deg)}
 .sketch{background:radial-gradient(ellipse at 70% 150%,#ffb37b94,transparent 66%),linear-gradient(115deg,#fff6e8,#ffdcc0)}
-.demo{position:relative;isolation:isolate;overflow:hidden;box-shadow:0 28px 54px -25px #102e6747;background:#030f29}
-.night{position:absolute;inset:0;z-index:-1;overflow:hidden;background:linear-gradient(90deg,#010a2080,transparent 72%),url(luma26/night.webp) center/cover}
+.demo{position:relative;isolation:isolate;overflow:visible;background:transparent;padding-inline:0}
+.night{position:absolute;inset:0;z-index:-1;overflow:hidden}
 .night i{position:absolute;left:8%;top:3%;height:2px;width:100px;border-radius:50%;background:linear-gradient(90deg,transparent,#fff);filter:drop-shadow(0 0 5px #abdfff);opacity:0}
 .night i:nth-child(2){left:32%;top:19%;animation-delay:2.5s}
 .night i:nth-child(3){left:75%;top:0;animation-delay:4.7s}
@@ -280,7 +279,6 @@ main:before{content:'';position:absolute;inset:0;pointer-events:none;z-index:-1;
 .runway{position:absolute;top:50px;left:0;right:0;border-top:2px dashed #95b9db}
 .runway i{position:absolute;left:0;top:-2px;height:2px;width:100%;background:var(--orange)}
 .runway i:after{content:'';position:absolute;right:-3px;top:-14px;width:34px;height:28px;background:linear-gradient(165deg,#ff922d 48%,#be3501 50%,#ff5d10 60%);clip-path:polygon(0 26%,100% 20%,45% 100%,38% 58%,85% 28%,31% 50%);transform:rotate(5deg)}
-footer{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(var(--haze),transparent 30%,transparent 67%,#edf7ffeb),linear-gradient(90deg,#dbefff 0%,#dbefffba 45%,transparent 80%),url(luma26/clouds.webp) right bottom / cover}
 .return{position:absolute;z-index:-1;inset:0;max-width:1980px;margin:auto}
 .return canvas{width:100%;height:100%}
 @media(min-width:761px) and (max-width:1180px){
@@ -306,14 +304,12 @@ footer{position:relative;isolation:isolate;overflow:hidden;background:linear-gra
  .tabs{box-shadow:none;background:none}
  .tabs button[aria-selected=false]{background:#ffffffc9;box-shadow:inset 0 0 0 1px #fff}
  .plan-name span{padding:3px 7px}
- .night{background-position:70% 50%}
  .steps article{border:0;padding:10px 0;grid-template-columns:46px 1fr}
  .steps span{font-size:19px;border:0}
  .steps article{position:relative}
  .steps article:not(:last-child):before{content:'';position:absolute;left:11px;top:46px;bottom:-24px;border-left:2px dashed #ff975d}
  .return{inset:auto -1% 96px auto;height:55vw;width:137%}
  .footer-copy{padding-bottom:54vw}
- footer{background:linear-gradient(var(--haze) 12%,#dbefffde 32%,transparent 65%,#eef8ff 90%),url(luma26/clouds.webp) 77% bottom/cover no-repeat}
 }
 @media(hover:hover) and (prefers-reduced-motion:no-preference){
  .plan:hover{translate:0 -7px;box-shadow:0 22px 50px -18px #204a8038,inset 0 0 0 1px white}
@@ -344,7 +340,54 @@ footer{position:relative;isolation:isolate;overflow:hidden;background:linear-gra
  details[open] p,nav.open{animation:rise .4s var(--float)}
 }
 .still *,.still *::before,.still *::after{animation:none!important;transition:none!important;translate:none!important}
-.still{scroll-behavior:auto}</style>
+.still{scroll-behavior:auto}
+/* Continuous, full-width sky. Section-specific layers follow tab and FAQ height. */
+.daylight,.sunset,.midnight,footer{position:relative;isolation:isolate}
+.daylight:before,.sunset:before,.midnight:before,.midnight:after{content:'';position:absolute;inset:0;pointer-events:none;z-index:-1}
+.daylight{background:linear-gradient(var(--haze),#64b2f6 44%,#a5dcff 69%,var(--day));--muted:#223958}
+.daylight:before{background:url(luma26/clouds.webp) left bottom/cover;transform:scaleX(-1);mask-image:linear-gradient(transparent,black 35%,black 78%,transparent 100%)}
+.plan{background:#f2f9ffdc;backdrop-filter:blur(16px);box-shadow:inset 0 0 0 1px #fff,0 16px 38px -20px #103d8842}
+.plan.featured{background:linear-gradient(140deg,#caeaff,#8ec9ff);box-shadow:inset 0 0 0 1px #ffffff94,0 16px 35px -16px #104c9e6b}
+.featured:before{opacity:.82}
+.rows{border-radius:var(--r);overflow:hidden;background:#e7f6ffb5;box-shadow:inset 0 0 0 1px #ffffff91;backdrop-filter:blur(18px);padding-inline:clamp(16px,2vw,38px)}
+.rows button{padding-inline:0;border-color:#12315730}
+.rows button:last-child{border:0}
+.rows button:hover{background:#ffffff35}
+.rows button:focus-visible{outline-offset:-3px}
+.fine{color:#112745;font-weight:600;text-shadow:0 1px 5px #dcefff}
+.sunset{background:linear-gradient(var(--day) 1%,#c0d8ff 22%,#ffd1a1 54%,#766096 80%,var(--midnight) 98%);--muted:#23324a}
+.sunset:before{background:url(luma26/sunset.webp) center center/cover;mask-image:linear-gradient(transparent,black 23%,black 81%,transparent 100%)}
+.portfolio{border-top:0;padding-top:clamp(28px,3vw,60px);padding-bottom:clamp(90px,11vw,200px)}
+.caption{background:#fffaf0db;backdrop-filter:blur(14px);border-radius:0 0 var(--r) var(--r);margin-top:0;padding:16px 6% 20px}
+.preview{border-radius:var(--r) var(--r) 0 0}
+.case button{border-radius:var(--r);box-shadow:0 18px 34px -18px #412a6270,inset 0 0 0 1px #ffffffa1}
+.sketch{background:linear-gradient(110deg,#fff1dded,#ffcb9cde);backdrop-filter:blur(16px);box-shadow:inset 0 0 0 1px #ffffffa6,0 12px 42px -10px #130e433d}
+.midnight,footer{color:#f6f9ff;--muted:#cadbf6;--orange:#ff8745;--line:#c2d7ff44}
+.midnight{background:linear-gradient(var(--midnight),transparent 14%,transparent 85%,var(--midnight)),radial-gradient(ellipse 75% 45% at 91% 33%,#164e9d99,transparent),radial-gradient(ellipse 67% 38% at 3% 70%,#2d408d8a,transparent),var(--midnight)}
+.midnight:before{background:url(luma26/night.webp) 70% 22%/cover;mask-image:linear-gradient(transparent,black 22%,transparent 90%);opacity:.62;transform:scaleX(-1)}
+.midnight:after{background:radial-gradient(1.1px 1.1px at 23% 60%,#fff9,transparent) 0 0/139px 183px,radial-gradient(1.4px 1.4px at 70% 36%,#b5dafeca,transparent) 0 0/219px 142px,radial-gradient(1px 1px at 34% 72%,#ffffffac,transparent) 0 0/83px 139px,radial-gradient(1px 1px at 50% 50%,#ffffff9c,transparent) 0 0/104px 91px;mask-image:linear-gradient(transparent,black 10%,black 90%,transparent)}
+.midnight :focus-visible,footer :focus-visible{outline-color:#ffb877}
+.chat{--muted:#455670}
+.chat :focus-visible{outline-color:#095cc9}
+.night{inset:-6% -5%}
+.steps span{color:#ffad75}
+.process,.faq,details,.base{border-color:var(--line)}
+.process{border-top:1px solid var(--line);margin-top:clamp(36px,4vw,82px)}
+summary i{color:#ffae7a}
+footer{overflow:hidden;background:linear-gradient(var(--midnight),transparent 36%,transparent 65%,#030f29ed),linear-gradient(90deg,#06112a90,transparent 68%),url(luma26/night.webp) 65% bottom/cover}
+.footer-copy .dark{background:#fff;color:var(--ink)}
+.footer-copy .dark:hover{background:#ff985b}
+@media(max-width:760px){
+ .daylight:before{background-size:auto 50%;background-repeat:no-repeat;background-position:93% bottom;mask-image:linear-gradient(transparent 50%,black 68%,black 84%,transparent)}
+ .daylight{background:linear-gradient(var(--haze),#65b1fb 20%,#acd7ff 45%,#66b4fb 70%,var(--day))}
+ .sunset:before{background-position:22% center}
+ .midnight:before{background-size:auto 83%;background-position:74% top;background-repeat:no-repeat;mask-image:linear-gradient(transparent,black 18%,transparent 81%);opacity:.4}
+ .portfolio{padding-top:18px}
+ .caption{padding:14px 6% 18px}
+ .demo{padding-inline:8px}
+ footer{background:linear-gradient(var(--midnight),#07132e7a 45%,transparent 68%,#06112b 89%),url(luma26/night.webp) 81% center/cover}
+}
+</style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"LUMA","url":"https://luma-web.site/","sameAs":["https://t.me/web_luma"],"logo":"https://luma-web.site/luma26/touch.png"}</script>
 </head>
 <body id="top">
@@ -367,6 +410,7 @@ footer{position:relative;isolation:isolate;overflow:hidden;background:linear-gra
 <button id="motion" aria-label="Остановить анимацию" title="Остановить анимацию"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4h4v16H6zm8 0h4v16h-4z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 3.5 20 12 6 20z"/></svg></button>
 </div>
 </section>
+<div class="daylight">
 <section class="wrap band rates" id="services"><div class="section-top"><h2>Услуги и цены</h2><div class="tabs" role="tablist" aria-label="Категории услуг"><button id="tab0" role="tab" aria-selected="true" aria-controls="plans0" tabindex="0">Сайты</button><button id="tab1" role="tab" aria-selected="false" aria-controls="plans1" tabindex="-1">Telegram-боты</button><button id="tab2" role="tab" aria-selected="false" aria-controls="plans2" tabindex="-1">Сайт + бот</button><button id="tab3" role="tab" aria-selected="false" aria-controls="plans3" tabindex="-1">Сопровождение</button></div></div>
 <div role="tabpanel" id="plans0" aria-labelledby="tab0" >
 <div class="plans"><article class="plan "><div class="plan-name"><svg width="27" height="27" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h18v16H3zM3 9h18M7 6.5h.1"/></svg><h3>Mini</h3><span>2–3 дня</span></div><p>Визитка для первого знакомства</p><strong>11 900 ₽</strong><ul><li><svg width="17" height="17" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13l5 5L20 6"/></svg>До 4 блоков на одной странице</li><li><svg width="17" height="17" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13l5 5L20 6"/></svg>Услуги, цены и контакты</li><li><svg width="17" height="17" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13l5 5L20 6"/></svg>Адаптация под смартфоны</li></ul><button class="pill" data-brief="Сайт Mini · 11 900 ₽">Обсудить Mini <svg width="18" height="18" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></button></article><article class="plan featured"><div class="plan-name"><svg width="27" height="27" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 1 8l11 6 11-6ZM2 13l10 5 10-5M2 17l10 5 10-5"/></svg><h3>Business</h3><span>4–5 дней</span></div><p>Лендинг с примерами работ и заявками</p><strong>19 900 ₽</strong><ul><li><svg width="17" height="17" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13l5 5L20 6"/></svg>Индивидуальный дизайн</li><li><svg width="17" height="17" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13l5 5L20 6"/></svg>Портфолио, отзывы и карта</li><li><svg width="17" height="17" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13l5 5L20 6"/></svg>Форма заявки или ссылка на запись</li><li><svg width="17" height="17" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13l5 5L20 6"/></svg>Мобильная версия и запуск</li></ul><button class="pill" data-brief="Сайт Business · 19 900 ₽">Обсудить Business <svg width="18" height="18" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></button></article><article class="plan "><div class="plan-name"><svg width="27" height="27" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7l9-5 9 5v10l-9 5-9-5zM3 7l9 5 9-5m-9 5v10M8 5l9 5"/></svg><h3>Pro</h3><span>От 7 дней</span></div><p>Многостраничный сайт для компании</p><strong>от 34 900 ₽</strong><ul><li><svg width="17" height="17" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13l5 5L20 6"/></svg>Страницы направлений и услуг</li><li><svg width="17" height="17" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13l5 5L20 6"/></svg>Формы под разные запросы</li><li><svg width="17" height="17" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13l5 5L20 6"/></svg>Анимации и интеграции по задаче</li><li><svg width="17" height="17" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13l5 5L20 6"/></svg>Проверка на разных устройствах</li></ul><button class="pill" data-brief="Сайт Pro · от 34 900 ₽">Обсудить Pro <svg width="18" height="18" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></button></article></div>
@@ -380,12 +424,16 @@ footer{position:relative;isolation:isolate;overflow:hidden;background:linear-gra
 <p class="fine">Стоимость разработки согласуем до начала работ. Домен, хостинг и платные сервисы оплачиваются отдельно.</p>
 <noscript><style>[role=tabpanel][hidden]{display:block!important}.tabs,.plan button,.demo,button[data-brief=""],#menu{display:none!important}</style>Чтобы обсудить заказ, напишите <a href="https://t.me/luma_web" target="_blank" rel="noopener">@luma_web</a>.</noscript>
 </section>
+</div>
+<div class="sunset">
 <section class="wrap band portfolio" id="works">
 <div class="section-top"><h2>Наши работы</h2><p>Откройте проект, чтобы посмотреть, как он выглядит на компьютере и телефоне.</p></div>
 <div class="projects"><article class="case"><button data-case="0" aria-label="Смотреть проект «Академия знаний»"><span class="preview academy"><img width="1344" height="852" src="luma26/academy.webp" loading="lazy" alt="Главная страница проекта «Академия знаний»"></span><span class="caption"><span>Детский центр<b>Академия знаний</b></span><svg width="23" height="23" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></span></button><p hidden>Родителям важно выбрать занятие по возрасту и понять, куда ехать. Собрали направления, подсказки для выбора и адреса двух филиалов. Для детей добавили игры и ночной режим.</p></article><article class="case"><button data-case="1" aria-label="Смотреть проект «Волшебные ручки»"><span class="preview hands"><img width="1344" height="852" src="luma26/hands.webp" loading="lazy" alt="Главная страница проекта «Волшебные ручки»"></span><span class="caption"><span>Студия массажа<b>Волшебные ручки</b></span><svg width="23" height="23" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></span></button><p hidden>Помогли посетителям сравнить виды массажа, узнать длительность и цену сеанса. С главного экрана можно перейти к онлайн-записи или выбрать подарочный сертификат.</p></article><article class="case"><button data-case="2" aria-label="Смотреть проект «Speak up amigos»"><span class="preview amigos"><img width="1344" height="852" src="luma26/amigos.webp" loading="lazy" alt="Главная страница проекта «Speak up amigos»"></span><span class="caption"><span>Языковая школа<b>Speak up amigos</b></span><svg width="23" height="23" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></span></button><p hidden>Объединили языковые и творческие занятия. Родители могут подобрать программу, а дети — попробовать игру в слова прямо на странице.</p></article></div>
 <div class="sketch"><span class="star" aria-hidden="true"></span><div><h3>Как будет выглядеть ваш сайт?</h3><p>Бесплатно подготовим эскиз первого экрана. Для начала хватит ссылки на вашу страницу.</p></div>
 <button class="pill dark" data-brief="Бесплатный эскиз первого экрана">Получить эскиз <svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></button></div>
 </section>
+</div>
+<div class="midnight">
 <section class="wrap demo" id="demo"><div class="night" aria-hidden="true"><i></i><i></i><i></i></div><div class="demo-info"><div class="eyebrow"><span class="star" aria-hidden="true"></span>Интерактивный пример</div>
 <h2>Запись через <br>Telegram-бота</h2>
 <p>Попробуйте записаться в барбершоп. Выберите услугу, день и свободное время. Так же смогут записываться ваши клиенты.</p>
@@ -401,6 +449,7 @@ footer{position:relative;isolation:isolate;overflow:hidden;background:linear-gra
 <article><span>04</span><h3>Запускаем</h3><p>Подключим сервисы, проверим заявки и покажем, как всё работает. После запуска — оставшаяся часть оплаты.</p></article>
 </div></section>
 <section class="wrap band faq" id="faq"><h2>Вопросы <br>и ответы</h2><div><details><summary>Что нужно для бесплатного эскиза?<i></i></summary><p>Расскажите, чем занимаетесь и какую услугу хотите выделить. Можно прислать ссылку на вашу страницу. Я предложу вариант первого экрана сайта, а вы решите, продолжать ли работу.</p></details><details><summary>Как оплачивается разработка?<i></i></summary><p>Согласуем задачу, цену и сроки до начала работы. Предоплата составляет 30%, оставшаяся часть — после запуска. Для большого проекта отдельно обсудим этапы.</p></details><details><summary>Какие расходы останутся после запуска?<i></i></summary><p>Домен, хостинг, сервер для бота и платные внешние сервисы, включая запросы к ИИ, оплачиваются отдельно по мере необходимости. Техническую поддержку можно подключить по желанию.</p></details><details><summary>Можно сохранить нашу CRM и онлайн-запись?<i></i></summary><p>Да, если ваша система позволяет подключение. Сначала проверим доступные интеграции и ваш тариф. Для оценки достаточно названия сервиса и описания задачи. Пароли присылать не нужно.</p></details><details><summary>Чем форма заявки отличается от бота записи?<i></i></summary><p>Форма передаёт вам контакты и пожелания клиента. В боте с расписанием клиент видит свободные часы, выбирает время и получает подтверждение. Попробуйте пример записи прямо на этой странице.</p></details></div></section>
+</div>
 </main>
 <footer id="contact"><div class="return" aria-hidden="true"><canvas></canvas></div><div class="wrap"><div class="footer-copy"><div class="eyebrow"><span class="star" aria-hidden="true"></span>На связи Богдан, основатель LUMA</div>
 <h2>Обсудим проект?</h2><p>Можно голосовым. Расскажите, чем занимаетесь и&nbsp;что хотите сделать. Я предложу подходящий вариант и&nbsp;рассчитаю стоимость.</p>
