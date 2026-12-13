@@ -15,7 +15,7 @@
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <link rel="icon" href="luma26/wing.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="luma26/touch.png">
-<link rel="preload" href="luma26/sky.webp" as="image" fetchpriority="high">
+<link rel="preload" href="luma26/clouds.webp" as="image" fetchpriority="high">
 <link rel="preload" href="luma26/cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="luma26/latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>@font-face{font-family:Manrope;font-weight:200 800;src:url(luma26/latin.woff2) format('woff2');font-display:swap}
@@ -117,7 +117,6 @@ summary::-webkit-details-marker{display:none}
 summary i{flex:none;width:20px;height:20px;position:relative;transition:transform .2s}
 summary i:before,summary i:after{content:'';position:absolute;left:0;top:9px;height:2px;width:100%;background:currentColor}summary i:after{transform:rotate(90deg)}
 details[open] i{transform:rotate(45deg)}details p{max-width:42em;padding:0 25px 26px 0}
-footer{background:linear-gradient(90deg,#dbefff 0%,#dbefffba 45%,transparent 80%),linear-gradient(0deg,#edf7ffeb,transparent 39%),url(luma26/sky.webp) right 54% / cover}
 .footer-copy{padding:clamp(70px,7vw,135px) 0}
 .footer-copy h2{margin:20px 0;font-size:clamp(48px,5vw,99px)}
 .copy{gap:8px;padding:12px 14px;font-weight:680}
@@ -161,7 +160,7 @@ nav a:hover:after,.base a:hover:after{transform:scaleX(1)}
 @media(max-width:980px){
 :root{--g:4vw}.section-top{align-items:flex-start;flex-direction:column;gap:22px}
 .section-top h2{font-size:44px}.bar nav{gap:16px;font-size:13px}.brand{font-size:28px}.telegram{padding:0 16px}
-.hero{height:65vw;min-height:548px}.sky{height:88%}.sky img{width:104%;left:-1%}
+.hero{height:65vw;min-height:548px}.sky{height:88%}.sky img,.flight{width:104%;left:-1%}
 .opening p{font-size:17px;max-width:45vw}.opening h1{font-size:6.85vw}
 .opening .pill{min-height:50px;font-size:14px;padding:0 1.1em;gap:8px}
 .plans{gap:10px}.plan{padding:19px;border-radius:20px}.plan-name{flex-wrap:wrap}
@@ -187,7 +186,7 @@ nav.open{display:block}nav a{display:block;font-size:17px;padding:12px 0}
 .telegram{font-size:13px;min-height:41px;padding:0 14px;gap:6px}
 .hero{height:auto;min-height:0;background:linear-gradient(125deg,#b9e2ff,#92cdfb 72%);display:block}
 .sky{height:67vw;mask-image:linear-gradient(transparent,black 19%);width:100%;top:auto;bottom:0}
-.sky img{width:141%;height:100%;left:auto;right:-1%}.sky .trail{width:141%;left:auto;right:-1%}
+.sky img{width:141%;height:100%;left:auto;right:-1%}.sky .flight{width:141%;left:auto;right:-1%}
 .sky:after{background:linear-gradient(125deg,#cdeaff55,transparent 58%)}
 .opening{text-align:center;padding:112px 0 57vw}
 .eyebrow{justify-content:center;gap:8px;font-size:14px}
@@ -213,7 +212,6 @@ nav.open{display:block}nav a{display:block;font-size:17px;padding:12px 0}
 .steps{gap:24px;margin-top:30px}.steps article{display:grid;grid-template-columns:34px 1fr;border-top:1px solid var(--line);padding-top:18px}
 .steps span{border:none;margin:0;padding:0}.steps p{grid-column:2;margin-top:8px}
 .faq h2 br{display:none}.faq h2{max-width:100%}summary{font-size:17px;padding:19px 0}.faq p{font-size:15px}
-footer{background:linear-gradient(0deg,#edf7ffeb,#d9efffd9),url(luma26/sky.webp) 70% center/cover}
 .footer-copy{text-align:center;padding:55px 0}.footer-copy p{max-width:24em;margin:auto;font-size:17px}.footer-copy h2{font-size:clamp(32px,8.45vw,55px)}.footer-copy .actions{flex-direction:column;gap:8px}
 .base{display:grid;grid-template-columns:1fr auto;gap:18px;font-size:14px}.base span{grid-row:2}.base a:last-child{justify-self:end}
 .dialog-pad{padding:28px 20px}.dialog-pad .close{top:14px;right:14px}
@@ -228,13 +226,125 @@ footer{background:linear-gradient(0deg,#edf7ffeb,#d9efffd9),url(luma26/sky.webp)
 .tabs button{padding:0 9px;font-size:13px}.avatar{display:none}.eyebrow{font-size:13px}
 }
 @media(prefers-reduced-motion:no-preference){
-.trail path{animation:drift 18s linear infinite}
-@keyframes drift{to{stroke-dashoffset:-210}}
 [role=tabpanel]:not([hidden]),dialog[open]{animation:appear .24s ease-out}
 @keyframes appear{from{opacity:0;transform:translateY(7px)}}
 }
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
-</style>
+
+/* From the morning cloud bank to the night sky */
+:root{--haze:#eef7ff;--float:cubic-bezier(.2,.8,.2,1)}
+body{background:var(--haze)}
+main{isolation:isolate;overflow:clip;position:relative;background:radial-gradient(ellipse 75% 21% at 109% 35%,#b5ddff99,transparent),radial-gradient(ellipse 52% 23% at -10% 47%,#ffe4cfb0,transparent),radial-gradient(ellipse 80% 22% at 80% 83%,#b4d7ff70,transparent),linear-gradient(var(--haze) 32%,#fffaf6 54%,#eff5ff 75%,var(--haze))}
+main:before{content:'';position:absolute;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(#47709821 .85px,transparent 1.15px) center top / 21px 21px;mask-image:linear-gradient(transparent 8%,black 32%,transparent 53%,black 80%,transparent)}
+.hero:after{content:'';position:absolute;inset:auto 0 0;height:14%;pointer-events:none;background:linear-gradient(transparent,var(--haze))}
+.sky:after{background:linear-gradient(112deg,#eef8ff6b 0%,#d1ebff52 40%,transparent 74%);z-index:0}
+.sky noscript img{position:absolute;width:100%;height:100%;inset:0}
+@media(max-width:760px){.sky noscript img{width:141%;left:auto;right:-1%}}
+.flight{z-index:1}
+.opening h1 span{display:inline-block}
+.controls{position:absolute;bottom:6%;right:var(--g);display:flex;align-items:center;padding:3px;border-radius:48px;box-shadow:0 6px 26px #152b4921,inset 0 0 0 1px #ffffffba;background:#ffffffa8;backdrop-filter:blur(16px);z-index:2}
+.controls button{width:40px;height:40px;display:grid;place-items:center;border-radius:50%;transition:background .3s}
+.controls svg{width:18px;height:18px}
+.controls button:hover{background:#fff}
+.still #motion svg:first-child,:root:not(.still) #motion svg:last-child{display:none}
+.opening .dark,.footer-copy .dark{box-shadow:0 10px 24px -8px #12284950}
+.telegram,.pill.pale{box-shadow:inset 0 0 0 1px #ffffff9e,0 6px 26px #21558412;backdrop-filter:blur(14px)}
+.tabs,.plan,.sketch{background:#ffffffb8;box-shadow:0 15px 50px -22px #20538c29,inset 0 0 0 1px #ffffff}
+.plan{position:relative;overflow:hidden;transition:box-shadow .45s,translate .45s var(--float)}
+.plan.featured{background:linear-gradient(145deg,#dcf1ffed,#b2dbff 72%,#cde9ff);box-shadow:inset 0 0 0 1px white,0 14px 48px -16px #2560a32e}
+.featured:before{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(#c0e0ff00 45%,#c0e0ffc7),url(luma26/clouds.webp) right bottom/cover no-repeat;opacity:.5;mask-image:linear-gradient(145deg,transparent 47%,black 94%)}
+.featured>*{position:relative}
+.plan:not(.featured) .pill,.rows button svg{background:#e6f1fc}
+.plan-name span{white-space:nowrap;border-radius:24px;padding:4px 10px;background:#d9ecff94}
+.featured .plan-name span{background:#fff9}
+.rows button{border-color:#a6bfd57a}
+.rows button:hover{background:#ffffff8a}
+.rows button:hover svg{background:var(--ink)}
+.portfolio,.faq,details,.steps span{border-color:#a6bfd57a}
+.preview{position:relative;isolation:isolate;perspective:850px}
+.preview:before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(135deg,#ffffff85,transparent 58%,#24203c14)}
+.preview img{transform:rotateX(6deg) rotateY(-7deg) rotateZ(-3deg);transition:transform .65s var(--float),box-shadow .6s}
+.case:nth-child(2) img{transform:rotateX(6deg) rotateY(7deg) rotateZ(3deg)}
+.sketch{background:radial-gradient(ellipse at 70% 150%,#ffb37b94,transparent 66%),linear-gradient(115deg,#fff6e8,#ffdcc0)}
+.demo{position:relative;isolation:isolate;overflow:hidden;box-shadow:0 28px 54px -25px #102e6747;background:#030f29}
+.night{position:absolute;inset:0;z-index:-1;overflow:hidden;background:linear-gradient(90deg,#010a2080,transparent 72%),url(luma26/night.webp) center/cover}
+.night i{position:absolute;left:8%;top:3%;height:2px;width:100px;border-radius:50%;background:linear-gradient(90deg,transparent,#fff);filter:drop-shadow(0 0 5px #abdfff);opacity:0}
+.night i:nth-child(2){left:32%;top:19%;animation-delay:2.5s}
+.night i:nth-child(3){left:75%;top:0;animation-delay:4.7s}
+.chat{box-shadow:0 20px 70px -12px #02081991,0 0 0 1px #ffffff6b,0 0 0 9px #dae8ff24;background:linear-gradient(128deg,#e1f1fffa,#badaffef)}
+.avatar{position:relative;background:#112745}
+.avatar:after{content:'';position:absolute;width:9px;height:9px;bottom:0;right:0;border-radius:50%;background:#34c773;border:2px solid white}
+.options button{transition:background .18s,color .18s}
+.steps{position:relative}
+.steps span{border:0;font-size:23px;font-weight:720;color:#aa400e}
+.runway{position:absolute;top:50px;left:0;right:0;border-top:2px dashed #95b9db}
+.runway i{position:absolute;left:0;top:-2px;height:2px;width:100%;background:var(--orange)}
+.runway i:after{content:'';position:absolute;right:-3px;top:-14px;width:34px;height:28px;background:linear-gradient(165deg,#ff922d 48%,#be3501 50%,#ff5d10 60%);clip-path:polygon(0 26%,100% 20%,45% 100%,38% 58%,85% 28%,31% 50%);transform:rotate(5deg)}
+footer{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(var(--haze),transparent 30%,transparent 67%,#edf7ffeb),linear-gradient(90deg,#dbefff 0%,#dbefffba 45%,transparent 80%),url(luma26/clouds.webp) right bottom / cover}
+.return{position:absolute;z-index:-1;inset:0;max-width:1980px;margin:auto}
+.return canvas{width:100%;height:100%}
+@media(min-width:761px) and (max-width:1180px){
+ .hero{background:linear-gradient(90deg,#b4deff,#519edf)}
+ .plan-name span{padding:3px 6px;font-size:13px}
+}
+@media(max-width:1180px){
+ .runway{display:none}.steps span{border-bottom:2px solid #ff7b3975}
+}
+@media(max-width:980px){
+ .plan-name span{width:auto;margin-left:auto}
+}
+@media(max-width:760px){
+ .hero{background:radial-gradient(ellipse at 13% 42%,#e0f3ff 0%,transparent 67%),linear-gradient(160deg,#89caff 3%,#69b5f3 60%,#c6e7ff)}
+ .hero:before{content:'';position:absolute;z-index:-2;inset:0;background:url(luma26/clouds.webp) 79% 4%/auto 100%;mask-image:linear-gradient(transparent,black 30%,transparent 60%);opacity:.32}
+ .hero:after{height:8%}
+ .sky{mask-image:linear-gradient(transparent,black 24%)}
+ .sky:after{background:linear-gradient(125deg,#cdeaff55,transparent 58%)}
+ .opening{padding-bottom:59vw}
+ .controls{right:auto;left:var(--g);bottom:3.5%}
+ .controls button{width:35px;height:35px}
+ .controls svg{width:16px;height:16px}
+ .tabs{box-shadow:none;background:none}
+ .tabs button[aria-selected=false]{background:#ffffffc9;box-shadow:inset 0 0 0 1px #fff}
+ .plan-name span{padding:3px 7px}
+ .night{background-position:70% 50%}
+ .steps article{border:0;padding:10px 0;grid-template-columns:46px 1fr}
+ .steps span{font-size:19px;border:0}
+ .steps article{position:relative}
+ .steps article:not(:last-child):before{content:'';position:absolute;left:11px;top:46px;bottom:-24px;border-left:2px dashed #ff975d}
+ .return{inset:auto -1% 96px auto;height:55vw;width:137%}
+ .footer-copy{padding-bottom:54vw}
+ footer{background:linear-gradient(var(--haze) 12%,#dbefffde 32%,transparent 65%,#eef8ff 90%),url(luma26/clouds.webp) 77% bottom/cover no-repeat}
+}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+ .plan:hover{translate:0 -7px;box-shadow:0 22px 50px -18px #204a8038,inset 0 0 0 1px white}
+ .case button:hover img{transform:rotate(0) scale(1.065);box-shadow:0 22px 35px -10px #0f17235c}
+ .plans .plan .pill:hover{background:#ff803a;color:var(--ink)}
+ .brand:hover svg{animation:launch .7s var(--float)}
+}
+@keyframes launch{35%{transform:translate(12px,-12px);opacity:0}36%{transform:translate(-12px,12px);opacity:0}}
+@keyframes rise{from{opacity:0;transform:translateY(25px)}}
+@keyframes spin{to{transform:rotate(1turn)}}
+@keyframes shoot{0%{opacity:0;transform:rotate(23deg) translateX(-80px)}6%{opacity:1}22%,100%{opacity:0;transform:rotate(23deg) translateX(350px)}}
+@keyframes travel{from{width:0}}
+@keyframes bubble{from{opacity:0;transform:scale(.94) translateY(9px)}}
+@keyframes soften{from{opacity:0}}
+@media(prefers-reduced-motion:no-preference){
+ .opening .eyebrow,.opening h1 span,.opening p,.opening .actions,.controls{animation:rise .75s var(--float) backwards}
+ .opening h1 span{animation-delay:.06s}.opening h1 span:last-child{animation-delay:.14s}
+ .opening p{animation-delay:.21s}.opening .actions{animation-delay:.27s}.controls{animation-delay:.58s}
+ .star{animation:spin 12s linear infinite}
+ .night i{animation:shoot 7s linear infinite}
+ .demo:not(.visible) .night i,.demo:not(.visible) .star,.sketch:not(.visible) .star{animation-play-state:paused}
+ .steps.go .runway i{animation:travel 1.85s var(--float) both}
+ .msg,.options button,dialog[open]{animation:bubble .38s var(--float) backwards;transform-origin:bottom left}
+ .msg.mine{transform-origin:bottom right}
+ .options button:nth-child(2){animation-delay:.045s}.options button:nth-child(3){animation-delay:.09s}
+ dialog[open]{transform-origin:center}
+ dialog[open]::backdrop{animation:soften .32s ease-out}
+ details[open] p,nav.open{animation:rise .4s var(--float)}
+}
+.still *,.still *::before,.still *::after{animation:none!important;transition:none!important;translate:none!important}
+.still{scroll-behavior:auto}</style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"LUMA","url":"https://luma-web.site/","sameAs":["https://t.me/web_luma"],"logo":"https://luma-web.site/luma26/touch.png"}</script>
 </head>
 <body id="top">
@@ -244,14 +354,19 @@ footer{background:linear-gradient(0deg,#edf7ffeb,#d9efffd9),url(luma26/sky.webp)
 <button id="menu" aria-label="Меню" aria-expanded="false" aria-controls="nav"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8h20M2 16h20"/></svg><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M5 19 19 5"/></svg></button></div></header>
 <main>
 <section class="hero" aria-labelledby="heading">
-<div class="sky" aria-hidden="true"><img src="luma26/sky.webp" width="1817" height="866" alt="" fetchpriority="high">
-<svg class="trail" viewBox="0 0 1817 866" preserveAspectRatio="none" fill="none"><path d="M629 889C640 751 891 779 914 660C928 581 822 604 856 661C897 732 1043 685 1111 600" stroke="white" stroke-width="3" stroke-linecap="round" stroke-dasharray="9 12"/></svg></div>
+<div class="sky" aria-hidden="true"><img class="clouds" src="luma26/clouds.webp" width="1816" height="866" alt="" fetchpriority="high">
+<canvas class="flight"></canvas><noscript><img src="luma26/sky.webp" alt=""></noscript></div>
 <div class="wrap opening">
 <div class="eyebrow"><span class="star" aria-hidden="true"></span> Студия разработки</div>
-<h1 id="heading">Сайты и <br>Telegram-боты</h1>
+<h1 id="heading"><span>Сайты и</span> <br><span>Telegram-боты</span></h1>
 <p>Создаём сайты, на которых легко выбрать услугу, и&nbsp;ботов, которые запишут клиента в&nbsp;любое время.</p>
 <div class="actions"><button class="pill dark" data-brief="">Обсудить проект <svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></button><a class="pill pale" href="#works"><span class="full">Смотреть работы</span><span class="short">Работы</span> <svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18m-8-8 8 8 8-8"/></svg></a></div>
-</div></section>
+</div>
+<div class="controls" hidden>
+<button id="replay" aria-label="Повторить полёт" title="Повторить полёт"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10a8.2 8.2 0 1 1 .8 6M4 4v6h6"/></svg></button>
+<button id="motion" aria-label="Остановить анимацию" title="Остановить анимацию"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4h4v16H6zm8 0h4v16h-4z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 3.5 20 12 6 20z"/></svg></button>
+</div>
+</section>
 <section class="wrap band rates" id="services"><div class="section-top"><h2>Услуги и цены</h2><div class="tabs" role="tablist" aria-label="Категории услуг"><button id="tab0" role="tab" aria-selected="true" aria-controls="plans0" tabindex="0">Сайты</button><button id="tab1" role="tab" aria-selected="false" aria-controls="plans1" tabindex="-1">Telegram-боты</button><button id="tab2" role="tab" aria-selected="false" aria-controls="plans2" tabindex="-1">Сайт + бот</button><button id="tab3" role="tab" aria-selected="false" aria-controls="plans3" tabindex="-1">Сопровождение</button></div></div>
 <div role="tabpanel" id="plans0" aria-labelledby="tab0" >
 <div class="plans"><article class="plan "><div class="plan-name"><svg width="27" height="27" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h18v16H3zM3 9h18M7 6.5h.1"/></svg><h3>Mini</h3><span>2–3 дня</span></div><p>Визитка для первого знакомства</p><strong>11 900 ₽</strong><ul><li><svg width="17" height="17" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13l5 5L20 6"/></svg>До 4 блоков на одной странице</li><li><svg width="17" height="17" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13l5 5L20 6"/></svg>Услуги, цены и контакты</li><li><svg width="17" height="17" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13l5 5L20 6"/></svg>Адаптация под смартфоны</li></ul><button class="pill" data-brief="Сайт Mini · 11 900 ₽">Обсудить Mini <svg width="18" height="18" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></button></article><article class="plan featured"><div class="plan-name"><svg width="27" height="27" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 1 8l11 6 11-6ZM2 13l10 5 10-5M2 17l10 5 10-5"/></svg><h3>Business</h3><span>4–5 дней</span></div><p>Лендинг с примерами работ и заявками</p><strong>19 900 ₽</strong><ul><li><svg width="17" height="17" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13l5 5L20 6"/></svg>Индивидуальный дизайн</li><li><svg width="17" height="17" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13l5 5L20 6"/></svg>Портфолио, отзывы и карта</li><li><svg width="17" height="17" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13l5 5L20 6"/></svg>Форма заявки или ссылка на запись</li><li><svg width="17" height="17" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13l5 5L20 6"/></svg>Мобильная версия и запуск</li></ul><button class="pill" data-brief="Сайт Business · 19 900 ₽">Обсудить Business <svg width="18" height="18" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></button></article><article class="plan "><div class="plan-name"><svg width="27" height="27" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7l9-5 9 5v10l-9 5-9-5zM3 7l9 5 9-5m-9 5v10M8 5l9 5"/></svg><h3>Pro</h3><span>От 7 дней</span></div><p>Многостраничный сайт для компании</p><strong>от 34 900 ₽</strong><ul><li><svg width="17" height="17" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13l5 5L20 6"/></svg>Страницы направлений и услуг</li><li><svg width="17" height="17" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13l5 5L20 6"/></svg>Формы под разные запросы</li><li><svg width="17" height="17" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13l5 5L20 6"/></svg>Анимации и интеграции по задаче</li><li><svg width="17" height="17" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13l5 5L20 6"/></svg>Проверка на разных устройствах</li></ul><button class="pill" data-brief="Сайт Pro · от 34 900 ₽">Обсудить Pro <svg width="18" height="18" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></button></article></div>
@@ -271,7 +386,7 @@ footer{background:linear-gradient(0deg,#edf7ffeb,#d9efffd9),url(luma26/sky.webp)
 <div class="sketch"><span class="star" aria-hidden="true"></span><div><h3>Как будет выглядеть ваш сайт?</h3><p>Бесплатно подготовим эскиз первого экрана. Для начала хватит ссылки на вашу страницу.</p></div>
 <button class="pill dark" data-brief="Бесплатный эскиз первого экрана">Получить эскиз <svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></button></div>
 </section>
-<section class="wrap demo" id="demo"><div class="demo-info"><div class="eyebrow"><span class="star" aria-hidden="true"></span>Интерактивный пример</div>
+<section class="wrap demo" id="demo"><div class="night" aria-hidden="true"><i></i><i></i><i></i></div><div class="demo-info"><div class="eyebrow"><span class="star" aria-hidden="true"></span>Интерактивный пример</div>
 <h2>Запись через <br>Telegram-бота</h2>
 <p>Попробуйте записаться в барбершоп. Выберите услугу, день и свободное время. Так же смогут записываться ваши клиенты.</p>
 <button data-brief="Бот Start · от 14 900 ₽" class="pill pale">Хочу такого бота <svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></button>
@@ -279,7 +394,7 @@ footer{background:linear-gradient(0deg,#edf7ffeb,#d9efffd9),url(luma26/sky.webp)
 <div class="chat"><div class="chat-head"><span class="avatar">С</span><div><b>Сталь · Барбершоп</b><small>Демо-бот</small></div><button id="restart">Сначала</button></div>
 <div class="messages" id="messages" aria-live="polite"></div><div class="options" id="options"></div>
 <small class="note">Это демонстрация. Реальная запись не создаётся.</small></div></section>
-<section class="wrap band process" id="process"><h2>Как работаем</h2><div class="steps">
+<section class="wrap band process" id="process"><h2>Как работаем</h2><div class="steps"><div class="runway" aria-hidden="true"><i></i></div>
 <article><span>01</span><h3>Обсуждаем задачу</h3><p>Расскажите, что хотите упростить для клиентов или команды. Подберём формат и сориентируем по цене.</p></article>
 <article><span>02</span><h3>Согласуем детали</h3><p>Покажем структуру сайта или сценарий бота. Зафиксируем объём, срок и стоимость. Предоплата — 30%.</p></article>
 <article><span>03</span><h3>Собираем и тестируем</h3><p>Дадим вам ссылку на рабочую версию. Вместе пройдём путь клиента и внесём согласованные правки.</p></article>
@@ -287,7 +402,7 @@ footer{background:linear-gradient(0deg,#edf7ffeb,#d9efffd9),url(luma26/sky.webp)
 </div></section>
 <section class="wrap band faq" id="faq"><h2>Вопросы <br>и ответы</h2><div><details><summary>Что нужно для бесплатного эскиза?<i></i></summary><p>Расскажите, чем занимаетесь и какую услугу хотите выделить. Можно прислать ссылку на вашу страницу. Я предложу вариант первого экрана сайта, а вы решите, продолжать ли работу.</p></details><details><summary>Как оплачивается разработка?<i></i></summary><p>Согласуем задачу, цену и сроки до начала работы. Предоплата составляет 30%, оставшаяся часть — после запуска. Для большого проекта отдельно обсудим этапы.</p></details><details><summary>Какие расходы останутся после запуска?<i></i></summary><p>Домен, хостинг, сервер для бота и платные внешние сервисы, включая запросы к ИИ, оплачиваются отдельно по мере необходимости. Техническую поддержку можно подключить по желанию.</p></details><details><summary>Можно сохранить нашу CRM и онлайн-запись?<i></i></summary><p>Да, если ваша система позволяет подключение. Сначала проверим доступные интеграции и ваш тариф. Для оценки достаточно названия сервиса и описания задачи. Пароли присылать не нужно.</p></details><details><summary>Чем форма заявки отличается от бота записи?<i></i></summary><p>Форма передаёт вам контакты и пожелания клиента. В боте с расписанием клиент видит свободные часы, выбирает время и получает подтверждение. Попробуйте пример записи прямо на этой странице.</p></details></div></section>
 </main>
-<footer id="contact"><div class="wrap"><div class="footer-copy"><div class="eyebrow"><span class="star" aria-hidden="true"></span>На связи Богдан, основатель LUMA</div>
+<footer id="contact"><div class="return" aria-hidden="true"><canvas></canvas></div><div class="wrap"><div class="footer-copy"><div class="eyebrow"><span class="star" aria-hidden="true"></span>На связи Богдан, основатель LUMA</div>
 <h2>Обсудим проект?</h2><p>Можно голосовым. Расскажите, чем занимаетесь и&nbsp;что хотите сделать. Я предложу подходящий вариант и&nbsp;рассчитаю стоимость.</p>
 <div class="actions"><a class="pill dark" href="https://t.me/luma_web" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="currentColor"><path d="M21.8 3.2c-.35-.35-.98-.27-1.6-.05L2.95 9.91c-1.4.54-1.35 1.32-.22 1.68L7.3 13c.55.17 1.08.05 1.66-.29l9.1-5.73c.42-.27.76-.12.45.17l-7.66 6.96c-.65.6-.64 1.14.16 1.67l6.5 4.65c.96.62 1.55.32 1.82-.9L22 4.69c.12-.72.04-1.2-.2-1.49Z"/></svg> Написать в Telegram</a>
 <button class="copy" id="copy"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 8h12v13H8zM15 5V3H4v13h1"/></svg> <span>@luma_web</span></button></div></div>
@@ -384,5 +499,199 @@ function step(focus=false){
  });
  if(focus)options.firstElementChild.focus({preventScroll:true});
 }
-$('#restart').onclick=()=>{booking=[];step(true)};step();</script>
+$('#restart').onclick=()=>{booking=[];step(true)};step();
+// A folded sheet in camera space. Coordinates encode the silhouette at rest.
+function createFlight(canvas,landing){
+ const ctx=canvas.getContext('2d');
+ if(!ctx)return null;
+ const f=1700, W=1817, H=866;
+ const vertices=[[1731,213,0],[933,496,-245],[1057,418,-224],[1100,510,-33],[1141,656,0],[1174,541,40],[1386,655,247]]
+   .map(([x,y,z])=>[(x-1330)*(1-z/f),(y-445)*(1-z/f),z]);
+ const fiber=document.createElement('canvas');
+ fiber.width=fiber.height=180;
+ const paper=fiber.getContext('2d'),noise=paper.createImageData(180,180);
+ for(let i=0;i<noise.data.length;i+=4){
+  const tone=Math.random()>.35?255:37;
+  noise.data.set([tone,tone,tone,Math.random()*25],i);
+ }
+ paper.putImageData(noise,0,0);
+ const texture=ctx.createPattern(fiber,'repeat');
+ let mobile=false,tablet=false;
+ function resize(){
+  mobile=innerWidth<=760;tablet=!mobile&&innerWidth<=980;
+  const density=Math.min(devicePixelRatio,2,2160/Math.max(1,canvas.clientWidth));
+  canvas.width=Math.max(1,Math.round(canvas.clientWidth*density));
+  canvas.height=Math.max(1,Math.round(canvas.clientHeight*density));
+  ctx.setTransform(canvas.width/W,0,0,canvas.height/H,0,0);
+ }
+ function draw(t,entry,scroll,px,py,exit){
+  const {sin,cos}=Math;
+  const bob=sin(t*1.35),sway=sin(t*.91);
+  const approach=(1-entry)**3,up=exit*exit;
+  let x=1339+13*sway+px*26-approach*300+scroll*190+up*810;
+  let y=443+19*bob+py*27+approach*395-scroll*(mobile?58:242)-up*410;
+  let scale=(tablet ? .91 : .96)+cos(.94*t)*.015-approach*.55-scroll*.21-up*.37;
+  if(landing){x=1350+14*sway-180*approach;y=386+22*bob+250*approach;scale=.83-.44*approach}
+  const angle=.034*sin(t*1.48)+.055*py-.08*scroll-.18*up+.25*approach;
+  const roll=.145*sin(t*1.11)+.13*px-.105*py+.34*sin(entry*6.28)*(1-entry)-.3*scroll;
+  const yaw=.052*cos(t)+.08*px;
+  // Rotate about the longitudinal fold, then yaw and pitch, and project.
+  const a=.883,b=-.469;
+  const points=vertices.map(([u,v,z])=>{
+   const along=a*u+b*v,across=-b*u+a*v;
+   const side=across*cos(roll)-z*sin(roll),depth=across*sin(roll)+z*cos(roll);
+   const dx=along*a-side*b,dy=along*b+side*a;
+   const X=dx*cos(yaw)+depth*sin(yaw),Z=depth*cos(yaw)-dx*sin(yaw);
+   const k=scale*f/(f-Z*scale);
+   return [x+k*(X*cos(angle)-dy*sin(angle)),y+k*(X*sin(angle)+dy*cos(angle))];
+  });
+  // Keep the wings clear of the headline and controls while banking.
+  const shift=Math.max(0,(landing ? 1000 : 919)-points[1][0]);
+  const lower=mobile&&!landing?Math.max(0,165-points[0][1]):0;
+  points.forEach(p=>{p[0]+=shift;p[1]+=lower});
+  ctx.clearRect(0,0,W,H);
+  ctx.save();
+  ctx.globalAlpha=Math.min(1,Math.max(0,(entry-.2)*2.8))*(1-up);
+  const [tx,ty]=points[4];
+  ctx.beginPath();
+  const offset=tablet&&!landing?70:0;
+  ctx.translate(offset,approach*325);
+  ctx.moveTo(landing?740:540,935);
+  ctx.bezierCurveTo(610,720,927,823,910,653);
+  ctx.bezierCurveTo(903,576,790,618,848,684);
+  ctx.bezierCurveTo(897,740,tx-110-offset,ty+46-approach*325,tx-28-offset,ty-31-approach*325);
+  ctx.strokeStyle='#ffffffed';ctx.lineCap='round';ctx.lineWidth=4;
+  ctx.setLineDash([11,14]);ctx.lineDashOffset=-t*33;ctx.stroke();ctx.setLineDash([]);
+  ctx.restore();
+  function face(ids,stops,from,to){
+   const grad=ctx.createLinearGradient(...from,...to);
+   stops.forEach(([at,c])=>grad.addColorStop(at,c));
+   ctx.beginPath();ctx.moveTo(...points[ids[0]]);
+   ids.slice(1).forEach(id=>ctx.lineTo(...points[id]));ctx.closePath();
+   ctx.fillStyle=grad;ctx.fill();ctx.lineWidth=1.6;ctx.strokeStyle=grad;ctx.stroke();
+   ctx.save();ctx.translate(x,y);ctx.rotate(angle);ctx.scale(scale,scale);
+   ctx.fillStyle=texture;ctx.fill();ctx.restore();
+  }
+  const [nose,far,tip,left,keel,right,near]=points;
+  const mix=(p,q,k)=>p.map((n,i)=>n*(1-k)+q[i]*k);
+  // Light across the wing and along the sharp mountain and valley folds.
+  face([0,2,1,3],[[0,'#ff760c'],[.22,'#ffad18'],[.49+roll*.21,'#ffd659'],[.76,'#ff8712'],[1,'#e64205']],tip,mix(left,near,.29));
+  face([0,3,4],[[0,'#fe6a10'],[.13,'#dc3500'],[.46,'#a61802'],[.82,'#e13a00'],[1,'#ff6313']],left,mix(keel,near,.14));
+  face([0,4,5],[[0,'#ff5811'],[.36,'#a42006'],[.84,'#711205'],[1,'#9b1504']],keel,mix(right,nose,.28));
+  face([0,5,6],[[0,'#ff5b03'],[.29,'#ff9212'],[.51-roll*.38,'#ffb21e'],[.77,'#ff6100'],[1,'#ed3703']],right,near);
+  function glint(p,q,w,c,end){
+   ctx.beginPath();ctx.moveTo(...p);ctx.lineTo(...q);
+   const g=ctx.createLinearGradient(...p,...q);g.addColorStop(0,c);g.addColorStop(1,end);
+   ctx.strokeStyle=g;ctx.lineWidth=w*scale;ctx.stroke();
+  }
+  glint(left,nose,3,'#fff4a6','#ffa32a');glint(right,nose,3,'#ffb236','#ffec80');
+  glint(near,nose,2,'#e44100','#b92800');glint(left,keel,2,'#e2510d','#ff8a2c');
+  glint(right,keel,2,'#ff982b','#ff4b11');glint(right,near,2,'#ffb339','#ed5304');
+ }
+ return {resize,draw};
+}
+(()=>{
+ const reduce=matchMedia('(prefers-reduced-motion: reduce)'),root=document.documentElement;
+ const clouds=$('.clouds');
+ const hero=$('.hero'),footer=$('footer'),controls=$('.controls'),toggle=$('#motion'),replay=$('#replay');
+ const flight=createFlight($('.flight'),false),home=createFlight($('.return canvas'),true);
+ if(!flight||!home)return;
+ let paused=reduce.matches,top=true,bottom=false,frame=0,last=performance.now();
+ let t=0,start=0,end=0,depart=-1,px=0,py=0,mx=0,my=0,progress=0;
+ const clamp=x=>Math.min(1,Math.max(0,x));
+ function render(force=false){
+  if(top||force){
+   const scroll=paused?0:clamp(scrollY/hero.offsetHeight);
+   progress+=(scroll-progress)*(force?1:.14);
+   px+=(mx-px)*.055;py+=(my-py)*.055;
+   const exit=(paused||depart<0)?0:clamp((t-depart)/.62);
+   if(exit===1){depart=-1;start=t}
+   flight.draw(t,paused?1:clamp((t-start)/1.34),progress,px,py,exit===1?0:exit);
+   clouds.style.transform='scale(1.065) translate('+(1.8*Math.sin(.28*t)-px*.65)+'%,'+(-2.8*progress+py*.3)+'%)';
+  }
+  if(bottom||force)home.draw(t,paused||!bottom?1:clamp((t-end)/1.38),0,0,0,0);
+ }
+ function loop(now){
+  frame=0;
+  if(paused||document.hidden||!(top||bottom)||document.querySelector('dialog[open]')){last=0;return}
+  if(!last||now-last>=1000/62){
+   if(last)t+=Math.min(.85,(now-last)/1000);
+   last=now;render();
+  }
+  wake();
+ }
+ function wake(){if(!frame&&!paused)frame=requestAnimationFrame(loop)}
+ function size(){flight.resize();home.resize();render(true)}
+
+ function state(stop){
+  paused=stop;
+  root.classList.toggle('still',paused);
+  toggle.title=paused?'Включить анимацию':'Остановить анимацию';
+  toggle.setAttribute('aria-label',toggle.title);
+  if(paused){
+   (document.getAnimations?.()||[]).filter(a=>a.id==='luma').forEach(a=>a.cancel());
+   depart=-1;mx=my=px=py=0;last=0;
+  }
+  start=t-2;end=t-2;render(true);wake();
+ }
+ toggle.onclick=()=>state(!paused);
+ replay.onclick=()=>{
+  if(paused)state(false);
+  if(depart<0&&t-start>.65)depart=t;
+  else if(depart<0)start=t;
+ };
+ hero.addEventListener('pointermove',e=>{
+  if(paused||e.pointerType!=='mouse')return;
+  mx=e.clientX/innerWidth*2-1;my=(e.clientY+scrollY)/hero.offsetHeight*2-1;
+ });
+ hero.onpointerleave=()=>{mx=my=0};
+ document.addEventListener('visibilitychange',wake);
+ all('dialog').forEach(d=>d.addEventListener('close',wake));
+ reduce.addEventListener('change',()=>state(reduce.matches));
+ if(matchMedia('(hover:hover) and (pointer:fine)').matches){
+  all('.preview').forEach(tile=>{
+   const shot=tile.querySelector('img');
+   tile.addEventListener('pointermove',ev=>{
+    if(paused||reduce.matches)return;
+    const rect=tile.getBoundingClientRect();
+    const x=(ev.clientX-rect.left)/rect.width-.5,y=(ev.clientY-rect.top)/rect.height-.5;
+    shot.style.transform='rotateX('+(-y*15)+'deg) rotateY('+(x*19)+'deg) scale(1.055)';
+   });
+   tile.addEventListener('pointerleave',()=>shot.style.removeProperty('transform'));
+  });
+ }
+ if('IntersectionObserver' in window){
+  const scene=new IntersectionObserver(entries=>{
+   for(const e of entries){
+    if(e.target===hero)top=e.isIntersecting;
+    else if(e.target===footer){bottom=e.isIntersecting;if(bottom)end=t}
+    else e.target.classList.toggle('visible',e.isIntersecting);
+   }
+   wake();
+  });
+  [hero,footer,$('.demo'),$('.sketch')].forEach(el=>scene.observe(el));
+  const appear=new IntersectionObserver(entries=>{
+   entries.forEach(({target:el,isIntersecting})=>{
+    if(!isIntersecting)return;
+    appear.unobserve(el);
+    if(paused||!el.animate)return;
+    const siblings=[...el.parentElement.children].filter(c=>c.tagName===el.tagName);
+    const delay=innerWidth>760?Math.max(0,siblings.indexOf(el))*85:0;
+    el.animate([{opacity:.06,transform:'translateY(38px)'},{opacity:1,transform:'translateY(0)'}],
+     {id:'luma',duration:750,delay,fill:'backwards',easing:'cubic-bezier(.16,.76,.22,1)'});
+   });
+  },{rootMargin:'0px 0px -24px'});
+  all('.section-top,.plan,.case,.sketch,.demo-info,.chat,.process h2,.steps article,.faq h2,.faq details,.footer-copy').forEach(el=>appear.observe(el));
+  const route=new IntersectionObserver(([e])=>{if(e.isIntersecting){e.target.classList.add('go');route.disconnect()}});
+  route.observe($('.steps'));
+ }else bottom=true;
+ if('ResizeObserver' in window){
+  const ro=new ResizeObserver(size);
+  ro.observe($('.flight'));ro.observe($('.return canvas'));
+ }else window.addEventListener('resize',size);
+ controls.hidden=false;
+ root.classList.toggle('still',paused);
+ if(paused)state(true);
+ size();wake();
+})();</script>
 </body></html>
