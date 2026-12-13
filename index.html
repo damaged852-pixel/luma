@@ -387,6 +387,84 @@ footer{overflow:hidden;background:linear-gradient(var(--midnight),transparent 36
  .demo{padding-inline:8px}
  footer{background:linear-gradient(var(--midnight),#07132e7a 45%,transparent 68%,#06112b 89%),url(luma26/night.webp) 81% center/cover}
 }
+
+#quiz{position:fixed;inset:0;width:100%;height:100%;height:100dvh;max-height:none;max-width:none;margin:0;border-radius:0;background:#b9ddff url(luma26/clouds.webp) center/cover fixed;isolation:isolate;overflow:auto;animation:none}
+.qSky{position:fixed;inset:0;pointer-events:none;z-index:-1;background:url(luma26/sunset.webp) center/cover;opacity:0;transition:opacity .7s}
+#quiz[data-step="1"] .qSky{opacity:.23}
+#quiz[data-step="2"] .qSky{opacity:.66}
+#quiz[data-step="3"] .qSky{opacity:1}
+.qFrame{overflow:clip;min-height:100%;display:flex;flex-direction:column;padding:clamp(16px,2.4vw,36px) var(--g) 6vh;background:linear-gradient(120deg,#e1f3ff69,transparent 70%)}
+.qTop,.qTrack,.qActions{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.qTop .close{background:#fffe;border-radius:50%;width:46px;height:46px;display:grid;place-items:center}
+.qBody{width:min(780px,100%);margin:auto;padding-top:32px}
+.qTrack{padding:0 24px 24px 4px;font-weight:750}
+.qTrack>div{flex:1;position:relative;margin-left:20px;display:flex;justify-content:space-between;align-items:center;height:2px;background:#ffffffaf}
+.qTrack>div:before{content:'';position:absolute;inset:0 auto 0 0;width:var(--pos);background:#ff691f;transition:width .6s var(--float)}
+.qTrack i{width:9px;height:9px;border-radius:50%;background:white;box-shadow:0 1px 5px #20468235}
+.qTrack svg{width:43px;position:absolute;left:var(--pos);margin-left:-21px;margin-top:-6px;transition:left .6s var(--float);filter:drop-shadow(0 3px 4px #a7410826)}
+.qPanel{padding:clamp(26px,3.8vw,52px);background:#f8fbffeb;backdrop-filter:blur(20px);border:1px solid #fff;border-radius:36px;box-shadow:0 28px 80px -24px #0e295450}
+#qHeading{font-size:clamp(28px,3vw,44px);padding:0;outline:0}
+#qHint{color:#394960;margin:12px 0 26px}
+#qKinds,#qFeatures,#qDetails{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#qKinds button,#qFeatures label,#qDetails select,#qDetails textarea{color:var(--ink);background:white;border:1px solid #d5e1ee;border-radius:18px}
+#qKinds button,#qFeatures label{display:flex;align-items:center;cursor:pointer;gap:13px;font-size:16px;text-align:left;padding:17px;font-weight:680;transition:background .22s,border .22s}
+#qKinds button{min-height:118px;font-size:18px;letter-spacing:-.04em}
+#qKinds svg{width:56px;transform:rotate(-7deg);transition:transform .35s var(--float)}
+#qKinds button:hover svg{transform:translateY(-4px) rotate(3deg)}
+#qKinds small{display:block;color:#495768;font-size:13px;font-weight:520;letter-spacing:-.015em;margin-top:3px}
+#qFeatures input{accent-color:#17273e;margin:0;width:19px;height:19px;flex-shrink:0}
+#qKinds button:hover,#qFeatures label:hover{border-color:#6aa7f1;background:#eff8ff}
+#qFeatures label:has(:checked),#qKinds [aria-pressed=true]{border-color:#2474c8;background:#dcedff}
+#qDetails label{display:grid;gap:7px;min-width:0}
+#qDetails label:last-child{grid-column:1/-1}
+#qDetails select,#qDetails textarea{width:100%;min-width:0;font:500 16px Manrope,Arial,sans-serif;letter-spacing:-.02em;padding:14px;margin:0;border-radius:14px}
+.qActions{margin-top:24px}
+#quiz[data-step="0"] .qActions{display:none}
+.qActions .pill{min-height:54px;font-size:16px}
+#qBack,#qAgain button{font-weight:690;padding:11px 0}
+#qNext:disabled{background:#dae4ee;color:#4d5c6e;transform:none;cursor:default}
+#qPlan{margin-top:24px;font-weight:720;font-size:20px}
+#qPrice{display:block;font-size:clamp(40px,6vw,72px);line-height:1.15;letter-spacing:-.06em;margin:8px 0 20px}
+#qScope{font-size:18px;font-weight:630}
+#qAbout,#qComment{margin-top:8px;overflow-wrap:anywhere;white-space:pre-wrap}
+#qResult small,#qAgain small{display:block;color:#445066;font-size:14px;margin-top:16px}
+#qAgain{text-align:right}
+#qAgain button{text-decoration:underline;text-underline-offset:4px;font-size:14px}
+@keyframes qTakeoff{from{transform:translate(0,0)}to{transform:translate(90vw,-36vh) rotate(-18deg)}}
+@media(prefers-reduced-motion:no-preference){#quiz[data-step="3"] .qTrack svg{animation:qTakeoff 1.15s .64s cubic-bezier(.5,0,.8,.55) forwards}}
+@media(max-width:820px){
+ #qKinds button{flex-direction:column;text-align:center;justify-content:center;gap:7px;font-size:16px}
+ #qFeatures label{font-size:15px;padding:12px}
+}
+@media(max-width:620px){
+ .qFrame{padding:15px 13px max(24px,env(safe-area-inset-bottom))}
+ .qTop{padding:0 5px}.qTop .close{width:40px;height:40px}
+ .qBody{padding:26px 0 12px}.qPanel{padding:22px 16px;border-radius:24px}
+ .qTrack{padding-bottom:18px;font-size:14px}.qTrack svg{width:35px;margin-left:-17px}
+ #qHint{font-size:14px;margin:9px 0 18px}
+ #qKinds,#qFeatures,#qDetails{gap:8px}
+ #qKinds button{padding:12px 5px;border-radius:14px;font-size:15px;line-height:1.25}
+ #qKinds small{font-size:12px}
+ #qKinds svg{width:43px}
+ #qDetails,#qFeatures{grid-template-columns:1fr}
+ #qFeatures label{padding:10px 12px;border-radius:13px;min-height:44px;font-size:14px}
+ .qActions{gap:7px;margin-top:17px}
+ .qActions .pill{font-size:14px;padding:0 16px;gap:7px;min-height:48px}
+ #qBack{font-size:14px}
+ #qAgain{text-align:center}
+ #qAgain small,#qResult small{font-size:13px}
+ #qScope,#qAbout,#qComment{font-size:15px}
+ #quiz[data-step="3"] .qActions{flex-wrap:wrap-reverse}
+ #qSend{flex:1;white-space:nowrap}
+}
+@media(min-width:375px) and (max-width:620px){
+ #qFeatures{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #qFeatures label{font-size:13px;letter-spacing:-.03em;padding:10px 7px;gap:6px;min-height:61px;line-height:1.28;overflow-wrap:anywhere}
+ #qFeatures input{width:16px;height:16px}
+}
+@media(max-width:374px){#qSend{flex-basis:100%}#qBack{margin:auto}}
+@media(min-width:761px) and (max-width:980px){.opening .pill{padding:0 12px;font-size:13px}}
+@media(max-width:519px){.opening .pill{font-size:clamp(12.5px,3.55vw,16px)}}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"LUMA","url":"https://luma-web.site/","sameAs":["https://t.me/web_luma"],"logo":"https://luma-web.site/luma26/touch.png"}</script>
 </head>
@@ -403,7 +481,7 @@ footer{overflow:hidden;background:linear-gradient(var(--midnight),transparent 36
 <div class="eyebrow"><span class="star" aria-hidden="true"></span> Студия разработки</div>
 <h1 id="heading"><span>Сайты и</span> <br><span>Telegram-боты</span></h1>
 <p>Создаём сайты, на которых легко выбрать услугу, и&nbsp;ботов, которые запишут клиента в&nbsp;любое время.</p>
-<div class="actions"><button class="pill dark" data-brief="">Обсудить проект <svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></button><a class="pill pale" href="#works"><span class="full">Смотреть работы</span><span class="short">Работы</span> <svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18m-8-8 8 8 8-8"/></svg></a></div>
+<div class="actions"><button class="pill dark" id="estimate" aria-haspopup="dialog">Рассчитать стоимость <svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></button><button class="pill pale" data-brief=""><span class="full">Обсудить проект</span><span class="short">Обсудить</span></button></div>
 </div>
 <div class="controls" hidden>
 <button id="replay" aria-label="Повторить полёт" title="Повторить полёт"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10a8.2 8.2 0 1 1 .8 6M4 4v6h6"/></svg></button>
@@ -422,7 +500,7 @@ footer{overflow:hidden;background:linear-gradient(var(--midnight),transparent 36
 <p class="optional">Сопровождение по желанию. Объём работ и время на правки согласуем заранее.</p>
 <div class="rows"><button data-brief="Поддержка · Сайт · 990 ₽ / мес."><b>Сайт</b><span>Проверка работы сайта, правки текстов и контактов</span><strong>990 ₽ / мес.</strong><svg width="18" height="18" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></button><button data-brief="Поддержка · Telegram-бот · 1 490 ₽ / мес."><b>Telegram-бот</b><span>Контроль работы, обновление меню и ответов</span><strong>1 490 ₽ / мес.</strong><svg width="18" height="18" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></button><button data-brief="Поддержка · Сайт и бот · 1 990 ₽ / мес."><b>Сайт и бот</b><span>Поддержка обоих сервисов и проверка передачи заявок</span><strong>1 990 ₽ / мес.</strong><svg width="18" height="18" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></button><button data-brief="Поддержка · ИИ-администратор · от 2 990 ₽ / мес."><b>ИИ-администратор</b><span>Уточнение ответов и обновление базы знаний</span><strong>от 2 990 ₽ / мес.</strong><svg width="18" height="18" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></button><button data-brief="Поддержка · Комплексное сопровождение · от 4 990 ₽ / мес."><b>Комплексное сопровождение</b><span>Поддержка нескольких сервисов по согласованному плану</span><strong>от 4 990 ₽ / мес.</strong><svg width="18" height="18" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></button></div></div>
 <p class="fine">Стоимость разработки согласуем до начала работ. Домен, хостинг и платные сервисы оплачиваются отдельно.</p>
-<noscript><style>[role=tabpanel][hidden]{display:block!important}.tabs,.plan button,.demo,button[data-brief=""],#menu{display:none!important}</style>Чтобы обсудить заказ, напишите <a href="https://t.me/luma_web" target="_blank" rel="noopener">@luma_web</a>.</noscript>
+<noscript><style>[role=tabpanel][hidden]{display:block!important}.tabs,.plan button,.demo,#estimate,button[data-brief=""],#menu{display:none!important}</style>Чтобы обсудить заказ, напишите <a href="https://t.me/luma_web" target="_blank" rel="noopener">@luma_web</a>.</noscript>
 </section>
 </div>
 <div class="sunset">
@@ -456,6 +534,34 @@ footer{overflow:hidden;background:linear-gradient(var(--midnight),transparent 36
 <div class="actions"><a class="pill dark" href="https://t.me/luma_web" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="currentColor"><path d="M21.8 3.2c-.35-.35-.98-.27-1.6-.05L2.95 9.91c-1.4.54-1.35 1.32-.22 1.68L7.3 13c.55.17 1.08.05 1.66-.29l9.1-5.73c.42-.27.76-.12.45.17l-7.66 6.96c-.65.6-.64 1.14.16 1.67l6.5 4.65c.96.62 1.55.32 1.82-.9L22 4.69c.12-.72.04-1.2-.2-1.49Z"/></svg> Написать в Telegram</a>
 <button class="copy" id="copy"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 8h12v13H8zM15 5V3H4v13h1"/></svg> <span>@luma_web</span></button></div></div>
 <div class="base"><a class="brand" href="#top" aria-label="LUMA, в начало"><svg width="40" height="35" aria-hidden="true" viewBox="0 0 40 35" fill="currentColor"><path d="M1 19 37 1 14 24Z"/><path d="M15.5 25 39 2 30 33Z"/><path d="M14 26l5 3-5 5Z"/></svg>LUMA</a><span>© 2026 LUMA</span><a href="https://t.me/web_luma" target="_blank" rel="noopener">Канал студии <svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="#top">Наверх <svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18m-8-8 8 8 8-8"/></svg></a></div></div></footer>
+<dialog id="quiz" aria-labelledby="qHeading" data-step="0">
+<div class="qSky" aria-hidden="true"></div>
+<div class="qFrame">
+<div class="qTop"><span class="brand"><svg width="40" height="35" aria-hidden="true" viewBox="0 0 40 35" fill="currentColor"><path d="M1 19 37 1 14 24Z"/><path d="M15.5 25 39 2 30 33Z"/><path d="M14 26l5 3-5 5Z"/></svg>LUMA</span><button class="close" aria-label="Закрыть калькулятор"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M5 19 19 5"/></svg></button></div>
+<div class="qBody">
+<div class="qTrack"><span id="qProgress"></span><div aria-hidden="true"><i></i><i></i><i></i><i></i>
+<svg viewBox="0 0 54 44"><path fill="#ffb534" d="M1 17 53 1 17 24Z"/><path fill="#b43903" d="M17 24 53 1 20 38Z"/><path fill="#ff681b" d="M22 26 53 1 38 43Z"/><path fill="#e24f09" d="M20 38 22 26 28 31Z"/></svg></div></div>
+<div class="qPanel">
+<h2 id="qHeading" tabindex="-1"></h2><p id="qHint"></p>
+<div id="qKinds">
+<button><svg viewBox="0 0 66 56"><rect x="4" y="6" width="57" height="43" rx="8" fill="#11529b"/><rect x="4" y="2" width="57" height="43" rx="8" fill="url(#qBlue)"/><path stroke="white" stroke-width="4" stroke-linecap="round" d="M13 11h1m6 0h1m6 0h1"/><rect x="11" y="19" width="43" height="20" rx="3" fill="#ecf8ff"/><path fill="#ff7a19" d="m41 24 21 12-10 2-4 10z"/></svg><span>Сайт<small>От визитки до магазина</small></span></button>
+<button><svg viewBox="0 0 66 56"><path fill="#124178" d="M12 12h42q9 0 9 10v17q0 9-9 9H12Q3 48 3 39V22q0-10 9-10Z"/><rect x="3" y="8" width="60" height="36" rx="13" fill="url(#qBlue)"/><rect x="10" y="15" width="46" height="22" rx="10" fill="#142d5c"/><path stroke="#b1faff" stroke-width="6" stroke-linecap="round" d="M23 24v4m20-4v4"/><circle cx="33" cy="6" r="5" fill="#ff852b"/></svg><span>Telegram-бот<small>Заявки, запись и оплата</small></span></button>
+<button><svg viewBox="0 0 66 56"><path fill="#195eb3" d="m3 32 30-13 30 13v6L33 52 3 38Z"/><path fill="#79caff" d="m3 32 30-13 30 13-30 14Z"/><path fill="#c94a04" d="M3 16 33 2l30 14v6L33 36 3 22Z"/><path fill="url(#qGold)" d="M3 16 33 2l30 14-30 14Z"/></svg><span>Сайт + бот<small>Сайт и запись в Telegram</small></span></button>
+<button><svg viewBox="0 0 66 56"><path fill="url(#qGold)" d="M26 0Q29 23 51 27 30 29 26 55 21 30 1 27 23 23 26 0Z"/><path fill="url(#qBlue)" d="M52 0q1 11 13 13-12 1-13 13-2-12-13-13 11-2 13-13Zm-3 33q1 8 10 10-9 1-10 10-2-9-10-10 8-2 10-10Z"/></svg><span>Автоматизация с ИИ<small>Консультации и запись</small></span></button>
+</div>
+<svg width="0" height="0" aria-hidden="true"><defs><linearGradient id="qBlue" x2=".35" y2="1"><stop stop-color="#98eaff"/><stop offset="1" stop-color="#2375ea"/></linearGradient><linearGradient id="qGold" x2=".5" y2="1"><stop stop-color="#ffdc64"/><stop offset="1" stop-color="#ff6010"/></linearGradient></defs></svg>
+<div id="qFeatures" hidden></div>
+<div id="qDetails" hidden>
+<label>Сфера деятельности<select id="qField"><option value="">Не указывать</option><option>Красота и уход</option><option>Медицина и здоровье</option><option>Образование</option><option>Спорт и фитнес</option><option>Торговля</option><option>Кафе и рестораны</option><option>Строительство и ремонт</option><option>Услуги для бизнеса</option><option>Другая сфера</option></select></label>
+<label>Когда нужен запуск?<select id="qTime"><option>Сроки пока открыты</option><option>Как можно скорее</option><option>В течение месяца</option><option>Через 1–3 месяца</option><option>Позже</option></select></label>
+<label>Что ещё важно учесть?<textarea id="qNote" maxlength="350" rows="3" placeholder="Например, у нас два филиала и общая база клиентов"></textarea></label>
+</div>
+<div id="qResult" hidden><div id="qPlan"></div><strong id="qPrice"></strong><p id="qScope"></p><p id="qAbout"></p><p id="qComment"></p>
+<small>Это стартовая цена тарифа. Сочетание функций и интеграции могут увеличить стоимость. Домен, хостинг и платные сервисы оплачиваются отдельно.</small></div>
+<div class="qActions"><button id="qBack">← Назад</button><button class="pill dark" id="qNext"><span>Далее</span> <svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-8-8 8 8-8 8"/></svg></button><a id="qSend" class="pill dark" href="https://t.me/luma_web" target="_blank" rel="noopener" hidden><svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="currentColor"><path d="M21.8 3.2c-.35-.35-.98-.27-1.6-.05L2.95 9.91c-1.4.54-1.35 1.32-.22 1.68L7.3 13c.55.17 1.08.05 1.66-.29l9.1-5.73c.42-.27.76-.12.45.17l-7.66 6.96c-.65.6-.64 1.14.16 1.67l6.5 4.65c.96.62 1.55.32 1.82-.9L22 4.69c.12-.72.04-1.2-.2-1.49Z"/></svg> Обсудить в Telegram</a></div>
+<div id="qAgain" hidden><small>Проверьте и отправьте сообщение в открывшемся чате.</small><button>Рассчитать заново</button></div>
+</div>
+</div></div></dialog>
 <dialog id="case-view" aria-labelledby="case-name"><div class="dialog-pad"><button class="close" aria-label="Закрыть проект"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M5 19 19 5"/></svg></button><h2 id="case-name"></h2>
 <p id="case-text"></p>
 <div class="devices"><button data-mode="" aria-pressed="true"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h20v13H2zM9 21h6m-3 0v-4"/></svg> Компьютер</button><button data-mode="-m" aria-pressed="false"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2h12v20H6zM11 19h2"/></svg> Телефон</button></div>
@@ -742,5 +848,92 @@ function createFlight(canvas,landing){
  root.classList.toggle('still',paused);
  if(paused)state(true);
  size();wake();
+})();
+(()=>{
+ const q=$('#quiz'),title=$('#qHeading'),hint=$('#qHint'),next=$('#qNext'),back=$('#qBack'),send=$('#qSend');
+ const prices=[{"Mini":11900,"Business":19900,"Pro":34900,"Интернет-магазин":49900,"Индивидуальная разработка":69900},{"Mini":7900,"Start":14900,"Business":24900,"Бот Pro":34900,"ИИ-администратор":39900,"Telegram Mini App":49900,"Индивидуальная CRM":89900},{"Мастер":23900,"Студия":31900,"Бизнес":39900,"Премиум":62900}];
+ const kinds=['Сайт','Telegram-бот','Сайт + бот','Автоматизация с ИИ'];
+ // Each feature points to the first suitable package, in ascending order.
+ const routes=[
+  [['Mini','Business','Pro','Интернет-магазин','Индивидуальная разработка'],
+   [['Услуги, цены и контакты',0],['Портфолио и отзывы',1],['Форма заявки',1],['Ссылка на запись',1],['Несколько страниц',2],['Интеграция с CRM',2],['Каталог и корзина',3],['Личный кабинет',4]]],
+  [['Mini','Start','Business','Бот Pro'],
+   [['Меню и приём заявок',0],['Ответы на частые вопросы',0],['Онлайн-запись',1],['Напоминания о визите',1],['Панель администратора',2],['База клиентов',2],['Рассылки и бонусы',2],['Онлайн-оплата',3],['Интеграция с CRM',3],['Отчёты и роли сотрудников',3]]],
+  [['Мастер','Студия','Бизнес','Премиум'],
+   [['Сайт с услугами и ценами',0],['Онлайн-запись в боте',0],['Напоминания о визите',0],['Портфолио и отзывы',1],['Форма заявки на сайте',1],['База клиентов',2],['Рассылки и бонусы',2],['Несколько страниц',3],['Онлайн-оплата',3],['Интеграция с CRM',3]]],
+  [['ИИ-администратор'],[['Ответы на вопросы',0],['Помощь с выбором услуги',0],['Онлайн-запись',0],['Передача диалога сотруднику',0]]]
+ ];
+ const stages=all('#qKinds,#qFeatures,#qDetails,#qResult'),buttons=all('#qKinds button');
+ let step=0,kind=-1,selected=new Set(),frame=0;
+ const motion=()=>!document.documentElement.classList.contains('still')&&!matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const rub=v=>v.toLocaleString('ru-RU')+' ₽';
+ function estimate(){
+  const [names,features]=routes[kind],picked=features.filter((f,i)=>selected.has(i));
+  const level=Math.max(0,...picked.map(f=>f[1])),key=names[level];
+  const cost=prices[kind===3?1:kind][key];
+  const plan=kind===2?'Комплект «'+key+'»':(kind===3||key.includes(' ')||key==='Интернет-магазин')?key:kinds[kind]+' '+key;
+  if(!Number.isFinite(cost))throw new Error('Проверьте тариф '+key);
+  const amount='от '+rub(cost);
+  const scope=picked.map(f=>f[0]).join(', ');
+  const info=[$('#qField').value,$('#qTime').value].filter(Boolean).join(' · ');
+  const note=$('#qNote').value.trim().replace(/[\uD800-\uDFFF]/gu,'�');
+  $('#qPlan').textContent=plan;
+  $('#qScope').textContent=scope;
+  $('#qAbout').textContent=info;
+  $('#qComment').textContent=note;
+  send.href='https://t.me/luma_web?text='+encodeURIComponent(['Богдан, здравствуйте! Хочу обсудить проект на основе расчёта LUMA.',plan+' · '+amount,scope,info,note,'Подскажите, пожалуйста, итоговую стоимость и сроки.'].filter(Boolean).join('\n'));
+  const price=$('#qPrice');
+  price.textContent=amount;price.setAttribute('aria-label',amount);
+  if(motion()){
+   const start=performance.now();
+   function count(now){
+    const t=Math.max(0,Math.min(1,(now-start)/650));
+    price.textContent='от '+rub(Math.round(cost*(1-(1-t)**3)/100)*100);
+    if(t<1)frame=requestAnimationFrame(count);
+   }
+   frame=requestAnimationFrame(count);
+  }
+ }
+ function render(){
+  cancelAnimationFrame(frame);
+  q.dataset.step=step;
+  $('#qProgress').textContent='Шаг '+(step+1)+' из 4';
+  q.style.setProperty('--pos',(step*100/3)+'%');
+  stages.forEach((s,i)=>s.hidden=step!==i);
+  back.hidden=step===0;next.hidden=step===0||step===3;send.hidden=step!==3;$('#qAgain').hidden=step!==3;
+  next.disabled=step===1&&!selected.size;
+  next.querySelector('span').textContent=step===2?'Узнать стоимость':'Далее';
+  title.textContent=['Что хотите создать?','Что понадобится?','Расскажите о проекте','Предварительный расчёт'][step];
+  hint.textContent=['Выберите проект. Покажем стоимость без номера телефона.',kinds[kind]+' · Выберите одну или несколько функций.','Можно пропустить этот шаг. Пожелания помогут уточнить сроки.',''][step];
+  hint.hidden=step===3;
+  buttons.forEach((b,i)=>b.setAttribute('aria-pressed',i===kind));
+  if(step===1){
+   const list=$('#qFeatures');list.replaceChildren();
+   routes[kind][1].forEach(([name],i)=>{
+    const label=document.createElement('label'),box=document.createElement('input');
+    box.type='checkbox';box.checked=selected.has(i);
+    box.onchange=()=>{if(box.checked)selected.add(i);else selected.delete(i);next.disabled=!selected.size};
+    label.append(box,name);list.append(label);
+   });
+  }
+  if(step===3)estimate();
+  if(q.open){
+   q.scrollTop=0;title.focus({preventScroll:true});
+   if(motion())$('.qPanel').animate?.([{opacity:.35,transform:'translateY(12px)'},{opacity:1,transform:'none'}],{duration:320,easing:'ease-out'});
+  }
+ }
+ buttons.forEach((b,i)=>b.onclick=()=>{
+  if(kind!==i)selected.clear();
+  kind=i;step=1;render();
+ });
+ next.onclick=()=>{if(step===1&&!selected.size)return;if(step<3)step++;render()};
+ back.onclick=()=>{if(step>0)step--;render()};
+ $('#qAgain button').onclick=()=>{
+  kind=-1;selected.clear();step=0;
+  $('#qNote').value='';$('#qField').selectedIndex=0;$('#qTime').selectedIndex=0;
+  send.href='https://t.me/luma_web';render();
+ };
+ $('#estimate').onclick=()=>{q.showModal();render()};
+ q.addEventListener('close',()=>cancelAnimationFrame(frame));
 })();</script>
 </body></html>
