@@ -104,7 +104,7 @@ header{height:84px;font-size:14px}.mark>span+span{display:none}.actions{gap:16px
 @media(max-width:760px){
 :root{--edge:clamp(20px,6vw,36px)}
 .frame{min-height:clamp(720px,100svh,940px)}
-header{height:74px}.mono{font-size:36px}.menu{display:grid;place-content:center;gap:8px;width:44px;height:44px;margin-right:-8px}.menu span{display:block;width:25px;height:1.5px;background:currentColor;transition:transform .2s}
+header{height:74px}.mono{font-size:36px}.menu{display:grid;place-content:center;gap:8px;width:44px;height:44px;margin-right:0}.menu span{display:block;width:25px;height:1.5px;background:currentColor;transition:transform .2s}
 .menu[aria-expanded=true] span:first-child{transform:translateY(4.75px) rotate(45deg)}.menu[aria-expanded=true] span:last-child{transform:translateY(-4.75px) rotate(-45deg)}
 nav{display:none;position:absolute;inset:100% calc(-1 * var(--edge)) auto;padding:16px var(--edge) 32px;background:var(--black);font-size:19px}
 header:has(.menu[aria-expanded=true]) nav{display:grid;gap:12px}
@@ -184,6 +184,121 @@ figcaption{margin-top:16px}figure .plain{margin-top:0}
 footer{flex-direction:column;align-items:flex-start;gap:8px;text-align:center}
 }
 @media(max-width:369px){dialog .cta{font-size:14px;gap:8px;padding:12px 8px}dialog select{font-size:16px}.choice{gap:8px;grid-template-columns:48px minmax(0,1fr)}}
+nav{gap:clamp(16px,2.4vw,36px)}
+nav a{white-space:nowrap}
+@media(min-width:761px) and (max-width:1120px){
+ .mark>span+span{display:none}nav{gap:16px;font-size:14px}
+}
+@media(min-width:761px) and (max-width:900px){nav{gap:12px;font-size:13px}}
+.quicklinks{position:fixed;bottom:max(16px,env(safe-area-inset-bottom));right:clamp(16px,3vw,48px);display:flex;align-items:center;gap:8px;z-index:4;filter:drop-shadow(0 4px 14px var(--shade))}
+.quicklinks .cta,.quicklinks .round{min-height:48px;height:48px;font-size:15px}
+.quicklinks .cta{padding:8px 20px;gap:16px}
+.quicklinks .round{background:var(--black);color:var(--beige);border-color:var(--rule)}
+.quicklinks .round:hover{color:var(--white);border-color:var(--white)}
+html{scroll-padding-bottom:88px}
+@media(max-width:760px){.quicklinks{right:12px;bottom:max(12px,env(safe-area-inset-bottom))}}
+@media(max-height:500px){.quicklinks{display:none}}
+.fullprice,.faqgrid,.process .wrap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(40px,7vw,120px)}
+.fullprice{margin-top:clamp(44px,5vw,80px)}
+.fullprice h3,.visittext h3{font-size:clamp(32px,3vw,48px);margin-bottom:20px;letter-spacing:-.03em}
+.rate,.caption,.estimate,.total{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.rate{padding:16px 0;border-bottom:1px solid var(--line);font-size:clamp(15px,1.18vw,19px)}
+.rate span:last-child{white-space:nowrap;display:flex;align-items:center;gap:12px}
+.rate svg{width:18px;height:18px;transition:transform .2s}
+a.rate:hover{color:var(--red)}a.rate:hover svg{transform:translate(2px,-2px)}
+.estimate{justify-content:flex-start;gap:32px;margin-top:48px}
+.estimate p,.shape-foot p{max-width:435px;color:var(--soft)}
+#looks .section-head{margin-bottom:36px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:32px}
+.filters button{padding:8px 20px;min-height:44px;border:1px solid var(--rule);border-radius:48px;font-size:15px;transition:background-color .2s,color .2s,border-color .2s}
+.filters button:hover{border-color:var(--beige)}
+.filters button[aria-pressed=true]{color:var(--ink);background:var(--beige)}
+.gallery{row-gap:clamp(28px,4vw,64px)}
+.gallery .look:nth-child(2){margin:0}
+.caption{margin-top:4px;gap:8px;color:var(--pale);font-size:14px}
+.caption .plain{margin:0}.caption span:last-child{white-space:nowrap}
+
+.shapes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--gap)}
+.shapes button{border:1px solid var(--line);position:relative;padding:28px 8px;display:flex;align-items:center;flex-direction:column;gap:20px;transition:border-color .2s,background-color .2s}
+.shapes svg{width:clamp(72px,8vw,120px);height:auto;stroke:none;transition:transform .22s}
+.shapes button:hover svg{transform:translateY(-4px)}
+.shapes button:hover,.shapes button[aria-pressed=true]{border-color:var(--red)}
+.shapes button[aria-pressed=true]{background:var(--white);color:var(--deep)}
+.shapes button[aria-pressed=true]:after{content:'';position:absolute;top:16px;right:20px;width:7px;height:13px;border:solid var(--deep);border-width:0 2px 2px 0;transform:rotate(45deg)}
+.shapes span{font-size:clamp(16px,1.45vw,22px)}
+.shape-foot{margin-top:36px;gap:32px}.shape-foot p{max-width:560px;min-height:3.1em}
+.shape-foot .cta,.estimate .cta{flex:none}
+.pedi{display:grid;grid-template-columns:minmax(0,1.12fr) repeat(2,minmax(0,1fr));gap:var(--gap);align-items:center}
+.pedi>div{max-width:380px;padding-right:24px}
+.pedi h2{margin-bottom:32px}
+.pedi p{margin-bottom:20px;color:var(--pale);text-wrap:pretty}
+.pedi>div a{border-bottom:1px solid var(--rule)}
+.pedi .look:nth-child(2){margin:0}.pedi .look:nth-child(3){margin-top:60px}
+.process{background:var(--deep);color:var(--beige)}
+.process .wrap{align-items:stretch}
+.portrait2{position:relative}.portrait2 img{height:100%;width:100%;position:absolute;inset:0;object-fit:cover}
+.visittext{padding:clamp(56px,6vw,104px) 0}
+.visittext h3{margin:32px 0 12px;font-size:clamp(30px,2.5vw,40px)}
+.visittext p{max-width:495px}.visittext .plain{margin-top:24px;border-bottom:1px solid var(--rule)}
+.faqgrid{grid-template-columns:minmax(0,4fr) minmax(0,6fr);align-items:start}
+details{border-bottom:1px solid var(--line)}
+details:first-child{border-top:1px solid var(--line)}
+summary{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:24px 0;font-size:clamp(17px,1.5vw,23px);cursor:pointer;line-height:1.35}
+summary::-webkit-details-marker{display:none}
+summary svg{transition:transform .2s}details[open] svg{transform:rotate(45deg)}
+summary:hover,details[open] summary{color:var(--deep)}
+details p{max-width:650px;color:var(--soft);padding-bottom:28px}
+dialog{scroll-padding:12px;max-width:min(556px,100% - 24px);padding:24px 32px}
+dialog .row{margin-bottom:16px}
+dialog h2{font-size:clamp(32px,5vw,44px)}
+dialog label,.choice{margin-top:12px}
+.choice img{height:72px}
+fieldset{min-width:0;margin:20px 0 0;padding:8px 0 0;border:0;border-top:1px solid var(--line)}
+legend{padding:0 12px 0 0;font-size:14px;color:var(--soft)}
+fieldset label{display:flex;align-items:center;gap:12px;margin:0;min-height:44px;cursor:pointer;color:var(--ink);font-size:15px}
+fieldset input{margin:0;accent-color:var(--deep);width:19px;height:19px;flex:none}
+fieldset span:last-child{margin-left:auto;white-space:nowrap}
+.total{border-top:1px solid var(--line);margin-top:12px;padding-top:16px}.total output{font-size:22px;white-space:nowrap;color:var(--deep)}
+dialog p{margin:12px 0}
+dialog .tel{margin-top:4px}
+#customNote{color:var(--deep)}
+@media(max-width:1100px){
+.caption{display:block}.caption span:last-child{display:block;font-size:13px}
+.pedi{grid-template-columns:repeat(2,minmax(0,1fr))}.pedi>div{grid-column:1/-1;max-width:660px}
+.pedi h2{margin-bottom:24px}.pedi .look:nth-child(3){margin-top:0}
+.shape-foot p{max-width:410px}
+}
+@media(min-width:761px) and (max-width:980px){
+nav{gap:12px;font-size:13px}.tel{font-size:14px}.tel svg{display:none}
+.fullprice,.process .wrap,.faqgrid{gap:32px}.rate{font-size:14px;gap:8px}
+.shapes button{padding:24px 4px;gap:12px}.shapes span{font-size:15px}
+}
+@media(max-width:760px){
+.fullprice,.faqgrid,.process .wrap{grid-template-columns:minmax(0,1fr);gap:40px}
+.fullprice h3{margin-bottom:8px}.rate{gap:8px;font-size:15px}
+.rate span:last-child{gap:8px}
+.estimate,.shape-foot{flex-direction:column;align-items:start;gap:20px;margin-top:32px}
+.estimate p{order:-1}
+.shapes{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.shapes button{padding:20px 4px;gap:12px}.shapes span{font-size:15px}
+.filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:24px}
+.filters button{padding:8px;font-size:14px}
+.gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 12px}
+.gallery figcaption,.pedi figcaption{font-size:clamp(24px,6.1vw,36px);min-height:2.14em;margin-top:12px}
+figure .plain{font-size:14px;gap:4px}.caption{margin-top:0}.caption span:last-child{font-size:12px}
+.pedi{gap:28px 12px}.pedi>div{padding-right:0}
+.process .wrap{gap:0}.visittext{padding:40px 0 64px}
+.portrait2{aspect-ratio:1.1}.portrait2 img{object-position:center 63%}
+summary{padding:20px 0}
+dialog{padding:20px;max-height:calc(100dvh - 24px)}.total output{font-size:19px}
+fieldset label{font-size:14px;gap:8px}.total{font-size:14px}
+}
+@media(max-width:369px){
+.estimate .cta{font-size:15px}.rate{font-size:14px}
+.gallery figcaption,.pedi figcaption{font-size:22px}
+.shapes span{font-size:14px}
+dialog{padding:16px}dialog .row{margin-bottom:8px}.choice{grid-template-columns:44px minmax(0,1fr)}.choice img{height:56px}#service{padding-inline:4px}
+}
 </style>
 </head>
 <body>
@@ -199,7 +314,7 @@ footer{flex-direction:column;align-items:flex-start;gap:8px;text-align:center}
 <div class="wrap frame">
 <header>
 <a href="#top" class="mark" aria-label="Студия маникюра и педикюра, в начало"><span class="mono">М<i>&amp;</i>П</span><span>Студия ногтевого<br>сервиса</span></a>
-<nav id="links" aria-label="Основное меню"><a href="#prices">Услуги и цены</a><a href="#looks">Дизайны</a><a href="#contacts">Контакты</a></nav>
+<nav id="links" aria-label="Основное меню"><a href="#prices">Услуги и цены</a><a href="#looks">Дизайны</a><a href="#shape">Форма</a><a href="#feet">Педикюр</a><a href="#faq">Вопросы</a><a href="#contacts">Контакты</a></nav>
 <a href="tel:+79883661698" class="tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h4l2 5-3 3q2 4 6 6l3-3 5 2v3q0 3-4 3C10 21 3 14 2 6q0-3 3-3Z"/></svg>+7 988 366-16-98</a>
 <button class="menu" aria-label="Меню" aria-expanded="false" aria-controls="links"><span></span><span></span></button>
 </header>
@@ -226,17 +341,67 @@ footer{flex-direction:column;align-items:flex-start;gap:8px;text-align:center}
 <div class="wrap">
 <div class="section-head row"><h2>Услуги и цены</h2><p>Цены примерные. Мастер уточнит стоимость снятия и дизайна до визита.</p></div>
 <div class="services">
-<a class="service" href="#contacts" data-book data-service="0"><span class="name">Маникюр</span><span class="desc">Форма ногтей, обработка кутикулы и однотонное покрытие.</span><span class="cost">от 1 800 ₽ <span class="round"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></span></span></a>
-<a class="service" href="#contacts" data-book data-service="1"><span class="name">Педикюр</span><span class="desc">Уход за стопами и пальцами ног, покрытие на выбор.</span><span class="cost">от 2 300 ₽ <span class="round"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></span></span></a>
-<a class="service" href="#contacts" data-book data-service="2"><span class="name">Маникюр и педикюр</span><span class="desc">Две процедуры за один визит. Оттенки можно выбрать разные.</span><span class="cost">от 3 900 ₽ <span class="round"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></span></span></a>
-</div></div></section>
+<a class="service" href="#contacts" data-book data-service="0"><span class="name">Маникюр</span><span class="desc">Форма ногтей, обработка кутикулы и гель-лак в один тон.</span><span class="cost">от 1 800 ₽<span class="round"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></span></span></a>
+<a class="service" href="#contacts" data-book data-service="1"><span class="name">Педикюр</span><span class="desc">Обработка стоп и пальцев, гель-лак в один тон.</span><span class="cost">от 2 300 ₽<span class="round"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></span></span></a>
+<a class="service" href="#contacts" data-book data-service="2"><span class="name">Маникюр и педикюр</span><span class="desc">Две процедуры с покрытием за один визит.</span><span class="cost">от 3 900 ₽<span class="round"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></span></span></a>
+</div>
+<div class="fullprice">
+<div><h3>Другие услуги</h3>
+<a class="rate" data-book data-service="3" href="#contacts"><span>Маникюр без покрытия</span><span>от 1 100 ₽ <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></span></a>
+<a class="rate" data-book data-service="4" href="#contacts"><span>Педикюр без покрытия</span><span>от 1 700 ₽ <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></span></a>
+<a class="rate" data-book data-service="5" href="#contacts"><span>Экспресс-педикюр</span><span>от 1 500 ₽ <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></span></a>
+<a class="rate" data-book data-service="6" href="#contacts"><span>Наращивание ногтей</span><span>от 3 200 ₽ <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></span></a>
+<a class="rate" data-book data-service="7" href="#contacts"><span>Коррекция наращивания</span><span>от 2 600 ₽ <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></span></a></div>
+<div><h3>К основному уходу</h3>
+<div class="rate"><span>Снять старое покрытие</span><span>от 300 ₽</span></div>
+<div class="rate"><span>Укрепить ногти гелем</span><span>от 500 ₽</span></div>
+<div class="rate"><span>Восстановить один ноготь</span><span>от 200 ₽</span></div>
+<div class="rate"><span>Френч или тонкие линии</span><span>от 400 ₽</span></div>
+<div class="rate"><span>Фольга или магнитный лак</span><span>от 300 ₽</span></div></div>
+</div>
+<div class="estimate"><a href="#contacts" data-book class="cta">Рассчитать стоимость <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a><p>Выберите услугу, дизайн и дополнения. В форме сразу появится примерная сумма.</p></div>
+</div></section>
 <section class="band wrap" id="looks">
 <div class="section-head row"><h2>Идеи для маникюра</h2><p>Нажмите «Хочу так же», и в сообщении мастеру появится ссылка на образец.</p></div>
+<div class="filters" role="group" aria-label="Подбор дизайна"><button data-filter="all" aria-pressed="true">Все</button><button data-filter="soft" aria-pressed="false">Нежные</button><button data-filter="tone" aria-pressed="false">Насыщенные</button><button data-filter="art" aria-pressed="false">С дизайном</button></div>
 <div class="gallery">
-<a class="look" aria-label="Хочу так же, молочный нюд" href="#contacts" data-book data-look="1" data-service="0"><figure><div class="photo"><img src="milk.webp" width="855" height="1068" alt="Светлое полупрозрачное покрытие на коротких овальных ногтях" loading="lazy"></div><figcaption>Молочный нюд</figcaption><span class="plain">Хочу так же <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></span></figure></a>
-<a class="look" aria-label="Хочу так же, спелая вишня" href="#contacts" data-book data-look="2" data-service="0"><figure><div class="photo"><img src="wine.webp" width="855" height="1068" alt="Глубокий винный оттенок на ногтях формы мягкий квадрат" loading="lazy"></div><figcaption>Спелая вишня</figcaption><span class="plain">Хочу так же <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></span></figure></a>
-<a class="look" aria-label="Хочу так же, тонкий френч" href="#contacts" data-book data-look="3" data-service="0"><figure><div class="photo"><img src="french.webp" width="855" height="1068" alt="Узкая белая линия на овальных ногтях" loading="lazy"></div><figcaption>Тонкий френч</figcaption><span class="plain">Хочу так же <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></span></figure></a>
+<a class="look" aria-label="Хочу так же, молочный нюд" href="#contacts" data-book data-tags="soft" data-look="1" data-service="0"><figure><div class="photo"><img src="milk.webp" width="855" height="1068" alt="Полупрозрачное бежевое покрытие на коротких ногтях" loading="lazy"></div><figcaption>Молочный нюд</figcaption><div class="caption"><span class="plain">Хочу так же <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></span><span>Входит в цену</span></div></figure></a>
+<a class="look" aria-label="Хочу так же, спелая вишня" href="#contacts" data-book data-tags="tone" data-look="2" data-service="0"><figure><div class="photo"><img src="wine.webp" width="855" height="1068" alt="Тёмно-вишнёвое покрытие на мягком квадрате" loading="lazy"></div><figcaption>Спелая вишня</figcaption><div class="caption"><span class="plain">Хочу так же <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></span><span>Входит в цену</span></div></figure></a>
+<a class="look" aria-label="Хочу так же, тонкий френч" href="#contacts" data-book data-tags="soft art" data-look="3" data-service="0"><figure><div class="photo"><img src="french.webp" width="855" height="1068" alt="Белые кончики на розовой основе" loading="lazy"></div><figcaption>Тонкий френч</figcaption><div class="caption"><span class="plain">Хочу так же <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></span><span>+400 ₽</span></div></figure></a>
+<a class="look" aria-label="Хочу так же, золотая фольга" href="#contacts" data-book data-tags="soft art" data-look="4" data-service="0"><figure><div class="photo"><img src="gold.webp" width="855" height="1068" alt="Золотая фольга на нежно-розовом фоне" loading="lazy"></div><figcaption>Золотая фольга</figcaption><div class="caption"><span class="plain">Хочу так же <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></span><span>+300 ₽</span></div></figure></a>
+<a class="look" aria-label="Хочу так же, кофейный бархат" href="#contacts" data-book data-tags="tone art" data-look="5" data-service="0"><figure><div class="photo"><img src="cat.webp" width="855" height="1068" alt="Магнитное покрытие с мягким переливом" loading="lazy"></div><figcaption>Кофейный бархат</figcaption><div class="caption"><span class="plain">Хочу так же <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></span><span>+300 ₽</span></div></figure></a>
+<a class="look" aria-label="Хочу так же, красная линия" href="#contacts" data-book data-tags="art tone" data-look="6" data-service="0"><figure><div class="photo"><img src="graphic.webp" width="855" height="1068" alt="Алые линии на прозрачной розовой основе" loading="lazy"></div><figcaption>Красная линия</figcaption><div class="caption"><span class="plain">Хочу так же <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></span><span>+400 ₽</span></div></figure></a>
 </div></section>
+<section class="band cream" id="shape">
+<div class="wrap">
+<div class="section-head row"><h2>Форма ногтей</h2><p>Выберите силуэт. Мы добавим его в сообщение мастеру вместе с дизайном.</p></div>
+<div class="shapes" role="group" aria-label="Форма ногтей для маникюра">
+<button data-shape="0" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 100 128"><defs><linearGradient id="gloss0"><stop stop-color="var(--merlot)"/><stop offset=".25" stop-color="var(--lightred)"/><stop offset=".55" stop-color="var(--cherry)"/><stop offset="1" stop-color="var(--merlot)"/></linearGradient></defs><path d="M18 90C18 51 24 26 50 26S82 51 82 90C82 126 18 126 18 90Z" fill="url(#gloss0)"/><path d="M25 92Q22 73 29 49Q26 69 29 98Z" fill="var(--white)" opacity=".7"/></svg><span>Овал</span></button><button data-shape="1" aria-pressed="true"><svg aria-hidden="true" viewBox="0 0 100 128"><defs><linearGradient id="gloss1"><stop stop-color="var(--merlot)"/><stop offset=".25" stop-color="var(--lightred)"/><stop offset=".55" stop-color="var(--cherry)"/><stop offset="1" stop-color="var(--merlot)"/></linearGradient></defs><path d="M18 90Q17 40 43 12Q50 4 57 12Q83 40 82 90C82 126 18 126 18 90Z" fill="url(#gloss1)"/><path d="M25 92Q22 73 29 49Q26 69 29 98Z" fill="var(--white)" opacity=".7"/></svg><span>Миндаль</span></button><button data-shape="2" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 100 128"><defs><linearGradient id="gloss2"><stop stop-color="var(--merlot)"/><stop offset=".25" stop-color="var(--lightred)"/><stop offset=".55" stop-color="var(--cherry)"/><stop offset="1" stop-color="var(--merlot)"/></linearGradient></defs><path d="M18 90V52Q18 37 31 37H69Q82 37 82 52V90C82 126 18 126 18 90Z" fill="url(#gloss2)"/><path d="M25 92Q22 73 29 49Q26 69 29 98Z" fill="var(--white)" opacity=".7"/></svg><span>Мягкий квадрат</span></button><button data-shape="3" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 100 128"><defs><linearGradient id="gloss3"><stop stop-color="var(--merlot)"/><stop offset=".25" stop-color="var(--lightred)"/><stop offset=".55" stop-color="var(--cherry)"/><stop offset="1" stop-color="var(--merlot)"/></linearGradient></defs><path d="M18 90V26Q18 23 21 23H79Q82 23 82 26V90C82 126 18 126 18 90Z" fill="url(#gloss3)"/><path d="M25 92Q22 73 29 49Q26 69 29 98Z" fill="var(--white)" opacity=".7"/></svg><span>Квадрат</span></button>
+</div>
+<div class="row shape-foot"><p id="shapeText" aria-live="polite">Боковые линии сходятся к закруглённому кончику. Лучше всего заметен на средней и большой длине.</p><a class="cta" href="#contacts" data-book data-withshape>Записаться с этой формой <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+</div></section>
+<section class="band wrap" id="feet">
+<div class="pedi">
+<div><h2>Педикюр</h2><p>Для обновления цвета подойдёт экспресс-педикюр с обработкой пальцев. В полный педикюр входит и уход за стопами.</p>
+<p>Можно оставить ногти без покрытия или выбрать оттенок в пару к маникюру.</p>
+<a class="plain" href="#contacts" data-book data-service="1">Записаться на педикюр <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+<a class="look" aria-label="Хочу так же, красный педикюр" href="#contacts" data-book data-service="1" data-look="7"><figure><div class="photo"><img src="footred.webp" width="855" height="1068" alt="Короткие ногти с красным лаком" loading="lazy"></div><figcaption>Красный лак</figcaption><span class="plain">Хочу так же <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></span></figure></a><a class="look" aria-label="Хочу так же, нюдовый педикюр" href="#contacts" data-book data-service="1" data-look="8"><figure><div class="photo"><img src="footmilk.webp" width="855" height="1068" alt="Светлый педикюр с молочным покрытием" loading="lazy"></div><figcaption>Нежный нюд</figcaption><span class="plain">Хочу так же <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></span></figure></a>
+</div></section>
+<section class="process" id="visit">
+<div class="wrap"><div class="portrait2"><img loading="lazy" src="craft.webp" alt="Мастер наносит бордовый лак тонкой кистью" width="980" height="1225"></div>
+<div class="visittext"><h2>Первый визит</h2>
+<h3>До встречи</h3><p>Пришлите фото ногтей при дневном свете. Напишите, что хотите сохранить и что поменять. Так мастеру будет проще оценить объём работы.</p>
+<h3>Форма и длина</h3><p>Покажите на одном ногте, какую длину оставить. Сравните форму с выбранным образцом и обсудите её с мастером.</p>
+<h3>Примерка цвета</h3><p>Приложите к руке два близких оттенка из палитры. Посмотрите, как меняется цвет под лампой и у окна.</p>
+<a class="plain" href="#looks">Посмотреть дизайны <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div></div></section>
+<section class="band cream" id="faq"><div class="wrap faqgrid"><h2>Перед записью</h2><div>
+<details><summary>Как узнать точную стоимость?<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18M12 3v18"/></svg></summary><p>Выберите услугу, дизайн и дополнения в форме записи. Там появится предварительная сумма. Если на ногтях уже есть покрытие, приложите в WhatsApp фото рук или стоп, чтобы мастер мог уточнить цену.</p></details>
+<details><summary>Можно прийти со своим дизайном?<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18M12 3v18"/></svg></summary><p>Да. В поле «Дизайн» выберите «Свой пример» и приложите фото к сообщению в WhatsApp. Укажите, какие детали хочется повторить и что изменить. Стоимость мастер оценит по фото.</p></details>
+<details><summary>Что входит в комбинированную запись?<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18M12 3v18"/></svg></summary><p>Маникюр и педикюр с однотонным покрытием. Для рук и ног можно выбрать разные оттенки. Отдельно отметьте, если нужно снять старый гель-лак.</p></details>
+<details><summary>Как выбрать форму для коротких ногтей?<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18M12 3v18"/></svg></summary><p>Сравните овал и мягкий квадрат в разделе «Форма ногтей». Если хочется миндаль, отправьте мастеру фото текущей длины и уточните, понадобится ли наращивание.</p></details>
+<details><summary>Можно ли записаться без покрытия?<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18M12 3v18"/></svg></summary><p>В прайсе есть маникюр и педикюр без гель-лака. Если нужно снять прежнее покрытие, добавьте снятие к записи.</p></details>
+<details><summary>Как перенести визит?<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18M12 3v18"/></svg></summary><p>Напишите в тот же чат WhatsApp или позвоните в студию. Назовите дату и время записи и предложите удобные варианты для переноса.</p></details>
+</div></div></section>
 <section class="band contacts" id="contacts">
 <div class="wrap"><h2>Как нас найти</h2>
 <div><p class="address">Краснодар,<br>ул. Кореновская, 2 лит3</p>
@@ -245,17 +410,32 @@ footer{flex-direction:column;align-items:flex-start;gap:8px;text-align:center}
 </div></div></section>
 </main>
 <footer class="wrap row"><a href="https://luma-web.site/" target="_blank" rel="noopener">Демо от студии LUMA · luma-web.site</a><span>Изображения созданы для примера.</span><a class="plain" href="#top">Наверх <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a></footer>
+<div class="quicklinks" hidden><a href="#contacts" data-book class="cta">Записаться <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="#top" class="round" aria-label="В начало страницы"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a></div>
 <dialog id="booking" aria-labelledby="book-title">
 <div class="row"><h2 id="book-title">Запись в студию</h2><button class="round" id="close" aria-label="Закрыть"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14m0-14L5 19"/></svg></button></div>
-<label>Услуга<select id="service"><option>Маникюр</option><option>Педикюр</option><option>Маникюр и педикюр</option></select></label>
-<div class="choice"><img src="hero.webp" id="thumb" alt=""><label>Дизайн<select id="design"><option>Алый лак</option><option>Молочный нюд</option><option>Спелая вишня</option><option>Тонкий френч</option><option>Решу на месте</option></select></label></div>
+<label>Услуга<select id="service"><option value="0" data-price="1800" data-part="hands" data-polish="true">Маникюр с покрытием</option><option value="1" data-price="2300" data-part="feet" data-polish="true">Педикюр с покрытием</option><option value="2" data-price="3900" data-part="both" data-polish="true">Маникюр и педикюр</option><option value="3" data-price="1100" data-part="hands" data-polish="false">Маникюр без покрытия</option><option value="4" data-price="1700" data-part="feet" data-polish="false">Педикюр без покрытия</option><option value="5" data-price="1500" data-part="feet" data-polish="true">Экспресс-педикюр</option><option value="6" data-price="3200" data-part="hands" data-polish="true">Наращивание ногтей</option><option value="7" data-price="2600" data-part="hands" data-polish="true">Коррекция наращивания</option></select></label>
+<div class="choice" id="choice0"><img src="hero.webp" id="thumb0" alt=""><label>Дизайн маникюра<select id="design"><option value="">Решу на месте</option><option value="0" data-price="0" data-src="hero.webp" data-name="Алый лак">Алый лак</option><option value="1" data-price="0" data-src="milk.webp" data-name="Молочный нюд">Молочный нюд</option><option value="2" data-price="0" data-src="wine.webp" data-name="Спелая вишня">Спелая вишня</option><option value="3" data-price="400" data-src="french.webp" data-name="Тонкий френч">Тонкий френч (+400 ₽)</option><option value="4" data-price="300" data-src="gold.webp" data-name="Золотая фольга">Золотая фольга (+300 ₽)</option><option value="5" data-price="300" data-src="cat.webp" data-name="Кофейный бархат">Кофейный бархат (+300 ₽)</option><option value="6" data-price="400" data-src="graphic.webp" data-name="Красная линия">Красная линия (+400 ₽)</option><option value="own">Свой пример</option></select></label></div>
+<div class="choice" id="choice1" hidden><img src="footred.webp" id="thumb1" alt=""><label>Покрытие на ногах<select id="toes"><option value="">Решу на месте</option><option value="7" data-price="0" data-src="footred.webp" data-name="Красный педикюр">Красный лак</option><option value="8" data-price="0" data-src="footmilk.webp" data-name="Нюдовый педикюр">Нежный нюд</option><option value="own">Свой пример</option></select></label></div>
+<label id="formShape">Форма ногтей на руках<select id="silhouette"><option value="">Выберу с мастером</option><option value="0">Овал</option><option value="1">Миндаль</option><option value="2">Мягкий квадрат</option><option value="3">Квадрат</option></select></label>
+<fieldset id="extras"><legend>Дополнения</legend>
+<label><input type="checkbox" value="300" data-addon="0"><span>Снять старое покрытие</span><span>+300 ₽</span></label>
+<label><input type="checkbox" value="500" data-addon="1"><span>Укрепить ногти гелем</span><span>+500 ₽</span></label>
+<label><input type="checkbox" value="200" data-addon="2"><span>Восстановить один ноготь</span><span>+200 ₽</span></label></fieldset>
 <label>Когда вам удобно?<select id="when"><option value="">Ближайшее время</option><option>В будни утром</option><option>В будни днём</option><option>В будни вечером</option><option>В выходные</option></select></label>
-<p>В WhatsApp откроется черновик. Отправьте его, чтобы согласовать с мастером время и цену.</p>
+<div class="total"><span>Примерная стоимость</span><output id="total" aria-live="polite"></output></div><p id="customNote" hidden>Стоимость своего дизайна уточните отдельно. Приложите пример к сообщению в WhatsApp.</p>
+<p>В WhatsApp откроется черновик. Отправьте его, чтобы согласовать время и точную цену.</p>
 <a class="cta" id="send" target="_blank" rel="noopener" href="https://wa.me/79883661698">Написать в WhatsApp <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
 <a href="tel:+79883661698" class="tel">Позвонить в студию</a>
 </dialog>
 <script>
 const byId=id=>document.getElementById(id);
+const quick=document.querySelector('.quicklinks');
+function showActions(){
+ quick.hidden=byId('top').getBoundingClientRect().bottom>0 || byId('contacts').getBoundingClientRect().top<innerHeight || innerHeight<500;
+}
+addEventListener('scroll',showActions,{passive:true});
+addEventListener('resize',showActions);
+showActions();
 const menu=document.querySelector('.menu'),nav=byId('links');
 function hideMenu(){menu.setAttribute('aria-expanded','false')}
 menu.onclick=()=>menu.setAttribute('aria-expanded',String(menu.getAttribute('aria-expanded')!=='true'));
@@ -263,7 +443,7 @@ document.addEventListener('click',e=>{if(!menu.contains(e.target))hideMenu()});
 document.addEventListener('focusin',e=>{if(!nav.contains(e.target)&&!menu.contains(e.target))hideMenu()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.getAttribute('aria-expanded')==='true'){hideMenu();menu.focus()}});
 const images=[...byId('photos').children],colors=[...document.querySelectorAll('[data-shade]')];
-const box=byId('booking'),service=byId('service'),design=byId('design'),when=byId('when'),thumb=byId('thumb');
+const box=byId('booking'),service=byId('service'),design=byId('design'),when=byId('when');
 let active=0;
 function selectShade(index){
  active=index;
@@ -274,30 +454,80 @@ function selectShade(index){
  });
  byId('shade').textContent=colors[active].getAttribute('aria-label');
 }
-colors.forEach((el,i)=>el.onclick=()=>selectShade(i));
-function sync(){
- const sample=images[design.selectedIndex];
- thumb.hidden=!sample;
- thumb.parentElement.style.gridTemplateColumns=sample?'':'1fr';
- let msg='Здравствуйте! Хочу записаться на '+service.value.toLowerCase()+'.';
- if(sample){
-   thumb.src=sample.src;
-   const photo=new URL(sample.getAttribute('src'),'https://luma-web.site/demo/studiya-manikyura-i-pedikyura-4609/');
-   msg+='\nПонравился дизайн «'+design.value+'». Вот пример '+photo.href;
- }
- msg+='\n'+(when.value?'Мне удобно '+when.value.toLowerCase()+'. ':'')+'Подскажите, когда есть свободное время и сколько будет стоить?';
- byId('send').href='https://wa.me/79883661698?text='+encodeURIComponent(msg);
+colors.forEach((el,i)=>el.onclick=()=>{selectShade(i);design.value=String(i)});
+const toes=byId('toes'),formShape=byId('silhouette'),extras=[...document.querySelectorAll('[data-addon]')];
+const shapes=[...document.querySelectorAll('[data-shape]')],hints=["Плавный контур повторяет линию подушечки пальца. Подходит для небольшой длины.","Боковые линии сходятся к закруглённому кончику. Лучше всего заметен на средней и большой длине.","Прямой край и скруглённые уголки. Хорошо смотрится на коротких ногтях с плотным цветом.","Чёткие углы и ровная линия свободного края. Особенно выразителен с графикой или френчем."];
+let selectedShape=1;
+function chooseShape(i){
+ selectedShape=i;
+ shapes.forEach((s,j)=>s.setAttribute('aria-pressed',String(i===j)));
+ byId('shapeText').textContent=hints[i];
 }
-[service,design,when].forEach(field=>field.onchange=sync);
+shapes.forEach((s,i)=>s.onclick=()=>{chooseShape(i);formShape.value=String(i)});
+document.querySelectorAll('[data-filter]').forEach(toggle=>toggle.onclick=()=>{
+ const key=toggle.dataset.filter;
+ document.querySelectorAll('[data-filter]').forEach(b=>b.setAttribute('aria-pressed',String(toggle===b)));
+ document.querySelectorAll('.gallery .look').forEach(el=>{el.hidden=key!=='all'&&!el.dataset.tags.split(' ').includes(key)});
+});
+const money=n=>n.toLocaleString('ru-RU')+' ₽';
+function sync(){
+ const base=service.selectedOptions[0],{part,polish,price}=base.dataset;
+ const hands=part!=='feet', feet=part!=='hands',paint=polish==='true';
+ let total=Number(price),custom=false;
+ let msg=['Здравствуйте! Хочу записаться.','Услуга — '+base.text.toLowerCase()+'.'];
+ [design,toes].forEach((el,i)=>{
+   const show=paint&&(i?feet:hands);
+   byId('choice'+i).hidden=!show;
+   if(!show)return;
+   const sample=el.selectedOptions[0].dataset;
+   const thumb=byId('thumb'+i);
+   thumb.hidden=!sample.src;
+   thumb.parentElement.style.gridTemplateColumns=sample.src?'':'1fr';
+   const label=i?'Педикюр':'Маникюр';
+   if(sample.src){
+     thumb.src=sample.src;
+     total+=Number(sample.price);
+     msg.push(label+' — «'+sample.name+'». '+new URL(sample.src,'https://luma-web.site/demo/studiya-manikyura-i-pedikyura-4609/').href);
+   }else if(el.value==='own'){custom=true;msg.push(label+' — пришлю свой пример.')}
+ });
+ byId('formShape').hidden=!hands;
+ if(hands&&formShape.value)msg.push('Форма — '+formShape.selectedOptions[0].text.toLowerCase()+'.');
+ const chosen=[];
+ extras.forEach((el,i)=>{
+   const enabled=i===0||hands&&paint&&(i!==1||Number(service.value)<3);
+   el.parentElement.hidden=!enabled;
+   if(enabled&&el.checked){total+=Number(el.value);chosen.push(el.nextElementSibling.textContent.toLowerCase())}
+ });
+ if(chosen.length)msg.push('Дополнительно — '+chosen.join(', ')+'.');
+ if(when.value)msg.push('Мне удобно '+when.value.toLowerCase()+'.');
+ msg.push('Подскажите, когда есть свободное время и сколько будет стоить?');
+ byId('total').textContent='от '+money(total);
+ byId('customNote').hidden=!custom;
+ byId('send').href='https://wa.me/79883661698?text='+encodeURIComponent(msg.join('\n'));
+}
+[service,design,toes,formShape,when,...extras].forEach(field=>field.onchange=sync);
 document.querySelectorAll('[data-book]').forEach(a=>a.onclick=e=>{
  if(!box.showModal)return;
  e.preventDefault();
- if(a.dataset.look)selectShade(+a.dataset.look);
- if(a.dataset.service!==undefined)service.selectedIndex=+a.dataset.service;
- design.selectedIndex=active;
+ if(a.dataset.service!==undefined)service.value=a.dataset.service;
+ if(a.dataset.look!==undefined){
+   const n=a.dataset.look;
+   if(Number(n)<7)design.value=n;else toes.value=n;
+ }
+ if(a.hasAttribute('data-withshape')){
+   formShape.value=String(selectedShape);
+   if(service.selectedOptions[0].dataset.part==='feet')service.value='0';
+ }
+ if(a.closest('.intro')){
+   design.value=String(active);
+   if(!['0','2','6','7'].includes(service.value))service.value='0';
+ }
  sync();box.showModal();box.scrollTop=0;
 });
-box.addEventListener('close',()=>{if(images[design.selectedIndex])selectShade(design.selectedIndex)});
+box.addEventListener('close',()=>{
+ if(formShape.value)chooseShape(+formShape.value);
+ if(!byId('choice0').hidden&&design.value!==''&&Number(design.value)<4)selectShade(+design.value);
+});
 byId('close').onclick=()=>box.close();
 box.addEventListener('click',e=>{
  const r=box.getBoundingClientRect();
