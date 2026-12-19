@@ -216,7 +216,6 @@ header nav a:after{bottom:4px;height:1px}
 .sky,.sky canvas,.fjord,.sky:after{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .sky{transform-origin:50% 49%;z-index:-1}
 .fjord{width:max(100%,95svh);left:50%;transform:translateX(-50%);height:80.46%}
-.sky .flight{height:59%}
 .sky:after{content:'';background:linear-gradient(180deg,transparent 49%,#02060d48 56%,#02060d88 65%,var(--night) 80%)}
 .sky noscript svg{position:absolute;top:15%;height:28%;width:100%;filter:drop-shadow(0 0 24px #98cdff99)}
 .opening{position:absolute;inset:57.4% 0 auto;text-align:center;will-change:transform}
@@ -298,8 +297,6 @@ h2{font-family:var(--display);font-weight:400;line-height:1.16;letter-spacing:-.
 .faq{grid-template-columns:38% 1fr}
 .faq summary{font-weight:580}
 #contact{position:relative;overflow:hidden;background:linear-gradient(90deg,#030812e0,#02060d80 50%,transparent 80%),linear-gradient(transparent 65%,#02060de0),url(luma26/fjord.webp) left 40%/cover}
-.return{position:absolute;inset:0 0 0 48%;pointer-events:none;mask-image:linear-gradient(to right,transparent,#000 20%)}
-.return canvas{position:absolute;inset:0;width:100%;height:100%}
 .footer-copy h2{margin-top:0}
 .footer-copy p{font-size:clamp(17px,1.3vw,24px)}
 .footer-copy .dark{background:white;color:var(--ink)}
@@ -356,7 +353,6 @@ h2{font-family:var(--display);font-weight:400;line-height:1.16;letter-spacing:-.
  .steps span{font-size:17px;padding-top:2px}
  .faq{grid-template-columns:1fr}
  #contact{background:linear-gradient(#03070ce6,#03070c99 60%,#03070cbb),url(luma26/fjord.webp) center/cover}
- .return{display:none}
  .base .brand{font-size:24px}
  .base{gap:15px}
 }
@@ -577,10 +573,154 @@ html.still #qKinds button:hover svg{transform:none}
  .topic-foot .wrap{flex-direction:column;align-items:flex-start}
 }
 
+
+/* One transparent layer, shared by every section. Dialogs and navigation stay above it. */
+.voyage,.ribbon{position:fixed;inset:0;height:100%;width:100%;pointer-events:none}
+.voyage{overflow:hidden;z-index:3;contain:strict}
+.flight{position:fixed;left:0;top:0;will-change:transform}
+.still .voyage,.still .voyage canvas{position:absolute}
+.still .voyage{height:max(100svh,660px)}
+body:has(dialog[open]) .voyage{visibility:hidden}
+.flying .intro{height:calc(max(660px,100svh) + 52svh);background:var(--paper)}
+.flying .hero{position:sticky}
+.flying .sky{will-change:transform}
+.flying .sky::before{content:'';position:absolute;inset:0;z-index:1;opacity:var(--dawn,0);
+ background:radial-gradient(ellipse 32% 14% at 50% 48%,#fff 0%,#bfdfffbb 18%,#579bef30 56%,transparent),linear-gradient(transparent 8%,#adcdf955 44%,transparent 68%)}
+.flying .hero:before{content:'';position:absolute;inset:0;pointer-events:none;opacity:var(--mist,0);
+ background:linear-gradient(transparent 62%,#8facd138 69%,#d1e4f9bd 85%,var(--paper) 99.9%)}
+.flying .hero:after{content:'';position:absolute;inset:0;pointer-events:none;opacity:var(--dissolve,0);
+ background:linear-gradient(to bottom,transparent 10%,#9fbfe866 27%,#e0edfddd 58%,var(--paper) 93%)}
+.flying .hero .horizon{z-index:1}
+.flying .hero .horizon:has(:focus-visible),.flying .hero .opening:has(:focus-visible){opacity:1!important;z-index:2;pointer-events:auto!important}
+.flying .hero:has(:focus-visible):after{opacity:0}
+.flying .intro:has(#stats-note:not([hidden])) .hero #stats-note{z-index:2}
+.flying .hero .horizon,.flying .hero .opening{will-change:transform}
+.flying .portfolio{overflow:visible}
+.flying .portfolio .section-top{margin-bottom:clamp(104px,11vw,204px)}
+.flying .projects{gap:clamp(110px,12vw,232px)}
+.flying .case{perspective:1500px}
+.flying .preview{transform-origin:50% 55%;backface-visibility:hidden}
+.flying .preview::after,.flying .plan::after,.flying .chat::after{content:'';pointer-events:none;position:absolute;inset:0;
+ background:linear-gradient(112deg,transparent 23%,#fff7 47%,#fff3 49%,transparent 61%);
+ background-size:300% 100%;background-position:var(--sheen,0%) center;opacity:var(--beam,0)}
+.flying .case .caption,.flying .case>p{transition:color .4s}
+.flying .sketch{isolation:isolate;position:relative;background:transparent}
+.flying .sketch:before{content:'';position:absolute;inset:-28% 0;z-index:-1;
+ background:radial-gradient(ellipse 63% 47% at var(--light-x,50%) 50%,#c9ddf7a8,transparent),linear-gradient(transparent,#e1e9f3 26% 74%,transparent)}
+.flying .rates .section-top{margin-bottom:clamp(84px,8.7vw,154px)}
+.flying .plans{perspective:1480px}
+.flying .plan{position:relative;overflow:hidden;transform-origin:50% 0%}
+.flying .rates .destinations{margin-top:clamp(98px,10.8vw,202px)}
+.flying .midnight{position:relative;isolation:isolate;overflow:clip;perspective:1550px;background:#070e1c}
+.flying .midnight:before{content:'';position:absolute;z-index:-2;inset:-6% 0;background:linear-gradient(110deg,#02050beb,#050b1699 50%,#09182e40),url(luma26/fjord.webp) center/cover;
+ transform:translateY(var(--lake-y,0%)) scale(var(--lake-scale,1.08))}
+.flying .midnight:after{content:'';position:absolute;z-index:-1;inset:0;background:radial-gradient(ellipse 30% 6% at var(--light-x,50%) 57%,#cbe8ff55,transparent);pointer-events:none}
+.flying .demo{perspective:1400px}
+.flying .chat{position:relative;transform-origin:50% 60%}
+.flying .chat-head,.flying .options button{position:relative}
+.flying .avatar:after{content:'';position:absolute;bottom:0;right:0;width:10px;height:10px;border-radius:50%;box-shadow:0 0 0 2px #fff;background:#2c9b73}
+.flying .avatar{position:relative}
+.flying .process h2,.flying .faq h2{align-self:start}
+.flying .steps span{position:relative;isolation:isolate;transition:color .55s}
+.flying .steps span:after{content:'';position:absolute;left:0;top:32px;bottom:-24px;width:1px;
+ background:linear-gradient(#347ac5,#a7d2f9);transform:scaleY(var(--travel,0));transform-origin:top}
+.flying .steps article:last-child span:after{display:none}
+.flying .steps article{position:relative}
+.flying .steps article:before{content:'';position:absolute;top:-1px;left:0;right:0;height:1px;background:#7495bc;transform:scaleX(var(--travel,0));transform-origin:left}
+.flying .steps article:first-child:before{display:none}
+.flying .steps article>span{grid-row:1/3;align-self:stretch}
+.flying .faq summary i{transition:transform .5s var(--float)}
+.flying .faq details[open] i{transform:rotate(135deg)}
+.flying #contact{isolation:isolate;position:relative;background:var(--night)}
+.flying #contact:before{content:'';position:absolute;inset:0;z-index:-1;
+ background:linear-gradient(90deg,#030812e0,#02060d80 50%,transparent 80%),linear-gradient(transparent 65%,#02060de0),url(luma26/fjord.webp) left 40%/cover;
+ transform:scale(var(--lake-scale,1));transform-origin:50% 65%}
+.flying .pill{position:relative;overflow:hidden}
+.flying .pill:after{content:'';position:absolute;inset:-40% -50%;background:linear-gradient(110deg,transparent 40%,#c3dfff60 50%,transparent 58%);transform:translateX(-73%);pointer-events:none}
+.flying .pill:is(:hover,:focus-visible):after{animation:sweep .82s var(--float)}
+@keyframes sweep{to{transform:translateX(73%)}}
+.flying .pill:active,.flying .controls button:active,.flying .options button:active{scale:.97}
+.flying .controls button,.flying .view-work span,.flying .pill{transition:box-shadow .3s,background .32s,color .32s,scale .25s,transform .32s var(--float)}
+.flying .controls svg,.flying .view-work svg,.flying .project-link svg{transition:transform .54s var(--float)}
+.flying #replay:hover svg{transform:rotate(-320deg)}
+.flying .view-work:hover svg{transform:translateY(3px)}
+.flying .rows button{transition:background .28s,box-shadow .28s}
+.flying .rows button b,.flying .topic-links a{transition:transform .38s var(--float)}
+.flying .rows button:hover b{transform:translateX(5px)}
+.flying .topic-links a:hover{transform:translateY(-3px)}
+.flying .plan-name svg{transition:transform .64s var(--float)}
+.flying .plan:hover .plan-name svg{transform:perspective(120px) rotateY(24deg) rotateZ(-10deg) scale(1.15)}
+.flying dialog[open]:not(#quiz) .dialog-pad,.flying dialog[open] .qPanel{animation:open-panel .46s var(--float)}
+.flying dialog[open]::backdrop{animation:fade-shade .35s ease-out}
+.flying .showcase img{animation:open-panel .5s var(--float)}
+.flying [role=tabpanel]:not([hidden]) .rows{animation:land .52s var(--float)}
+@keyframes open-panel{from{transform:perspective(900px) rotateX(-6deg) translateY(14px) scale(.97);opacity:0}}
+@keyframes fade-shade{from{opacity:0}}
+@supports (interpolate-size:allow-keywords){
+ .flying .faq details{interpolate-size:allow-keywords}
+ .flying .faq details::details-content{overflow:clip;height:0;transition:height .46s var(--float),content-visibility .46s allow-discrete}
+ .flying .faq details[open]::details-content{height:auto}
+}
+@media(min-width:761px) and (max-width:1180px){
+ .flying .wrap:not(.bar,.horizon,.opening){width:89%}
+ .flying .case{--offset:60%;--info:40%;--image:55%}
+ .flying .case p{top:33%;font-size:15px;line-height:1.42}
+ .flying .preview{aspect-ratio:1.28}
+ .flying .rates .section-top{align-items:flex-start;flex-direction:column}
+ .flying .process,.flying .faq{grid-template-columns:37% 1fr}
+ .flying .steps article{grid-template-columns:46px 1fr}
+ .flying .footer-copy .actions{gap:4px}
+}
+@media(max-width:760px){
+ .flying .intro{height:calc(max(650px,100svh) + 43svh)}
+ .flying .portfolio .section-top{margin-bottom:84px}
+ .flying .portfolio .section-top h2{font-size:min(7.5vw,47px)}
+ .flying .portfolio .section-top p{max-width:82%}
+ .flying #works .review-link{padding-left:6.4vw}
+ .flying #works .review-link a{padding-inline:3px;gap:7px}
+ .flying .projects{gap:97px}
+ .flying .case:nth-child(odd),.flying .sketch .wrap,.flying .rates .section-top,.flying .plan:nth-child(odd){margin-left:0}
+ .flying .case:nth-child(odd),.flying .rates .section-top,.flying .plan:nth-child(odd){margin-left:6.4vw}
+ .flying .case:nth-child(even),.flying .plan:nth-child(even){margin-right:6.4vw}
+ .flying .sketch .wrap{margin-inline:auto;padding-right:6.4vw}
+ .flying .sketch{padding-block:76px}
+ .flying .rates{padding-top:68px}
+ .flying .rates .section-top{margin-bottom:34px}
+ .flying .plans{gap:94px}
+ .flying .plan{padding-inline:clamp(16px,5vw,25px)}
+ .flying .plan-name span{font-size:12px}
+ .flying .rates :is(.optional,.rows,.fine,.try){margin-left:6.4vw}
+ .flying .rates .destinations{margin-top:88px;margin-right:6.4vw;padding-top:24px}
+ .flying .demo-info{padding-left:6.4vw}
+ .flying .demo-info h2{font-size:clamp(29px,7.36vw,47px)}
+ .flying .demo{gap:98px}
+ .flying .chat{width:calc(100% - 6.4vw);margin-left:0}
+ .flying .steps{margin:82px 6.4vw 0 0}
+ .flying .steps article{grid-template-columns:36px 1fr}
+ .flying .steps span:after{bottom:-12px}
+ .flying .process{padding-bottom:49px}
+ .flying .process h2,.flying .faq{padding-left:6.4vw}
+ .flying .faq h2{font-size:clamp(28px,8vw,48px)}
+ .flying .process h2{font-size:clamp(30px,8.3vw,48px)}
+ .flying .faq{padding-bottom:84px}
+ .flying .footer-copy{padding-top:clamp(164px,46vw,256px)}
+ .flying #contact:before{background:linear-gradient(#03070c33,#03070cd9 46%,#03070cbb),url(luma26/fjord.webp) center/cover}
+ .flying .bar nav.open{animation:open-panel .44s var(--float)}
+}
+@media(max-width:374px){
+ .flying .tabs button{padding-inline:5px;font-size:12px}
+ .flying .plan-name>svg{display:none}
+ .flying .chat-head button{font-size:12px}
+ .flying .chat-head{gap:4px;padding-inline:9px}
+}
+@media(prefers-reduced-motion:reduce){
+ .still .voyage,.still .voyage canvas{position:absolute}
+}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"LUMA","url":"https://luma-web.site/","sameAs":["https://t.me/web_luma"],"logo":"https://luma-web.site/luma26/touch.png"}</script>
 </head>
 <body id="top">
+<div class="voyage" aria-hidden="true"><canvas class="ribbon"></canvas><canvas class="flight"></canvas></div>
 <a class="skip" href="#services">Перейти к услугам</a>
 <header><div class="wrap bar"><a class="brand" href="#top" aria-label="LUMA, в начало"><svg width="40" height="35" aria-hidden="true" viewBox="0 0 40 35" fill="currentColor"><path d="M1 19 37 1 14 24Z"/><path d="M15.5 25 39 2 30 33Z"/><path d="M14 26l5 3-5 5Z"/></svg>LUMA</a><nav aria-label="Основное меню" id="nav"><a href="#works">Работы</a><a href="#services">Услуги и цены</a><a href="#demo">Демо бота</a><a href="#process">Этапы</a><a href="#faq">Вопросы</a><a href="#contact">Контакты</a></nav>
 <button class="pill discuss" data-brief="" aria-haspopup="dialog">Обсудить проект <svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></button>
@@ -591,7 +731,6 @@ html.still #qKinds button:hover svg{transform:none}
 <div class="sky" aria-hidden="true">
 <img class="fjord" src="luma26/fjord.webp" width="1672" height="941" alt="" fetchpriority="high">
 <canvas class="wake"></canvas>
-<canvas class="flight"></canvas>
 <noscript><svg width="40" height="35" aria-hidden="true" viewBox="0 0 40 35" fill="currentColor"><path d="M1 19 37 1 14 24Z"/><path d="M15.5 25 39 2 30 33Z"/><path d="M14 26l5 3-5 5Z"/></svg></noscript></div>
 <div class="wrap opening">
 <h1 id="heading">Сайты и <span>Telegram-боты</span></h1>
@@ -666,7 +805,6 @@ html.still #qKinds button:hover svg{transform:none}
 <section class="wrap band faq" id="faq"><h2>Вопросы <br>и ответы</h2><div><details><summary>Что нужно для бесплатного эскиза?<i></i></summary><p>Расскажите, чем занимаетесь и какую услугу хотите выделить. Можно прислать ссылку на вашу страницу. Я предложу вариант первого экрана сайта, а вы решите, продолжать ли работу.</p></details><details><summary>Как оплачивается разработка?<i></i></summary><p>Согласуем задачу, цену и сроки до начала работы. Предоплата составляет 30%, оставшаяся часть — после запуска. Для большого проекта отдельно обсудим этапы.</p></details><details><summary>Какие расходы останутся после запуска?<i></i></summary><p>Домен, хостинг, сервер для бота и платные внешние сервисы, включая запросы к ИИ, оплачиваются отдельно по мере необходимости. Техническую поддержку можно подключить по желанию.</p></details><details><summary>Можно сохранить нашу CRM и онлайн-запись?<i></i></summary><p>Да, если ваша система позволяет подключение. Сначала проверим доступные интеграции и ваш тариф. Для оценки достаточно названия сервиса и описания задачи. Пароли присылать не нужно.</p></details><details><summary>Чем форма заявки отличается от бота записи?<i></i></summary><p>Форма передаёт вам контакты и пожелания клиента. В боте с расписанием клиент видит свободные часы, выбирает время и получает подтверждение. Попробуйте пример записи прямо на этой странице.</p></details></div></section>
 </main>
 <footer id="contact">
-<div class="return" aria-hidden="true"><canvas></canvas><canvas></canvas></div>
 <div class="wrap"><div class="footer-copy">
 <h2>Обсудим проект?</h2><p>Я Богдан, основатель LUMA. Расскажите о&nbsp;задаче в&nbsp;Telegram, можно голосовым. Я предложу подходящий вариант и&nbsp;рассчитаю стоимость.</p>
 <div class="actions"><a class="pill dark" href="https://t.me/luma_web" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="currentColor"><path d="M21.8 3.2c-.35-.35-.98-.27-1.6-.05L2.95 9.91c-1.4.54-1.35 1.32-.22 1.68L7.3 13c.55.17 1.08.05 1.66-.29l9.1-5.73c.42-.27.76-.12.45.17l-7.66 6.96c-.65.6-.64 1.14.16 1.67l6.5 4.65c.96.62 1.55.32 1.82-.9L22 4.69c.12-.72.04-1.2-.2-1.49Z"/></svg> Написать в Telegram</a>
@@ -872,12 +1010,15 @@ function step(focus=false){
 $('#restart').onclick=()=>{booking=[];step(true)};step();
 
 // The folded glider is a mesh of four triangular faces. Units are wingspans.
-function createFlight(canvas, wake, landscape) {
+function createFlight(canvas, wake, landscape, ribbon) {
  const ctx = wake.getContext('2d');
  if (!ctx) return null;
  const gl = canvas.getContext('webgl', {alpha:true, antialias:true, depth:true, powerPreference:'low-power'});
  const {sin,cos,min,max} = Math;
- const landing=!landscape;
+ const ink=ribbon.getContext('2d');
+ if(!ink)return null;
+ let viewport=1,surface=1,planeBox=1;
+ const traces=[];
  const model = [[.50,-.308,0],[-.532,.052,-.29],[-.284,.103,-.063],[-.237,.277,.005],[-.153,.14,.071],[.081,.302,.29]];
  const focal = 1.65;
  const vertices = model.map(([x,y,z])=>[x*(1-z/focal),y*(1-z/focal),z]);
@@ -906,7 +1047,7 @@ function createFlight(canvas, wake, landscape) {
    precision highp float;
    varying vec3 vBary, vEdge;
    varying float id;
-   uniform float shift, scale;
+   uniform float shift, scale, daylight;
    float peak(float x, float f){return exp(-abs(x)*f);}
    float grain(vec2 p){return fract(52.982*fract(dot(p,vec2(.06711056,.00583715))));}
    void main(){
@@ -946,6 +1087,13 @@ function createFlight(canvas, wake, landscape) {
     col+=vec3(.65,.83,1.)*peak(d-0.42*scale,1.62/scale);
     col+=vec3(.52,.38,.15)*peak(d-2.6*scale,4./scale)*(.35+high);
     col+=vec3(.79,.8,.69)*peak(x-.12,160.)*peak(r-.65,12.);
+    // The same metal reflects a darker sky and blue light on the paper spreads.
+    vec3 blue=mix(vec3(.016,.047,.122),vec3(.09,.31,.64),smoothstep(.05,.73,b));
+    blue=mix(blue,vec3(.64,.83,1.),smoothstep(.48,1.14,b));
+    blue+=vec3(.29,.32,.38)*peak(d-.33*scale,2.1/scale);
+    blue+=vec3(.35,.38,.35)*peak(band-.39,20.);
+    blue-=.2*bevel;
+    col=mix(col,blue,daylight*.94);
     col+=.048*(grain(gl_FragCoord.xy)-.5);
     gl_FragColor=vec4(col,1.);
    }`))return null;
@@ -960,10 +1108,12 @@ function createFlight(canvas, wake, landscape) {
   }
   const shift=gl.getUniformLocation(program,'shift'), scale=gl.getUniformLocation(program,'scale');
   gl.enable(gl.DEPTH_TEST);
-  return (points,angle,size)=>{
+  const daylight=gl.getUniformLocation(program,'daylight');
+  return (points,angle,size,cx,cy,light)=>{
+   gl.uniform1f(daylight,light);
    gl.viewport(0,0,canvas.width,canvas.height);
    gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
-   const H=canvas.clientHeight;
+   const H=planeBox;
    let index=0;
    faces.forEach((face,id)=>{
     const trio=face.map(i=>points[i]);
@@ -972,12 +1122,12 @@ function createFlight(canvas, wake, landscape) {
      return Math.abs((x-a)*(d-b)-(y-b)*(c-a))/max(.01,Math.hypot(a-c,b-d));
     });
     trio.forEach(([x,y,z],i)=>{
-     data.set([2*x/w-1,1-2*y/H,-z,i===0,i===1,i===2,...alt,id],index);
+     data.set([2*(x-cx)/H,2*(cy-y)/H,-z,i===0,i===1,i===2,...alt,id],index);
      index+=10;
     });
    });
    gl.bufferData(gl.ARRAY_BUFFER,data,gl.DYNAMIC_DRAW);
-   gl.uniform1f(shift,angle);gl.uniform1f(scale,min(2,max(.65,size/380)));
+   gl.uniform1f(shift,angle);gl.uniform1f(scale,min(2,max(.31,size/380)));
    gl.drawArrays(gl.TRIANGLES,0,12);
   };
  }
@@ -986,17 +1136,17 @@ function createFlight(canvas, wake, landscape) {
  canvas.addEventListener('webglcontextrestored',()=>{paint=material()});
 
  // A perspective-correct Canvas renderer also covers browsers without WebGL.
- function silver(points){
+ function silver(points,light){
   faces.forEach(([a,b,c],i)=>{
    const [x,y]=points[a],[x1,y1]=points[b],[x2,y2]=points[c];
-   const g=ctx.createLinearGradient(x1,y1,x2,y2);
+   const g=ink.createLinearGradient(x1,y1,x2,y2);
    const shades=[
     ['#f7ffff','#6694c9','#f8ffff'],['#acd8ff','#284069','#060e1a'],
     ['#070f27','#2270bb','#d7ecff'],['#ecfbff','#7096c6','#edfaff']
    ][i];
-   shades.forEach((color,j)=>g.addColorStop(j/2,color));
-   ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x1,y1);ctx.lineTo(x2,y2);ctx.closePath();
-   ctx.fillStyle=g;ctx.fill();ctx.strokeStyle='#c7ebff';ctx.stroke();
+   shades.forEach((color,j)=>g.addColorStop(j/2,light>.5?['#91caff','#133572','#4a89c4'][j]:color));
+   ink.beginPath();ink.moveTo(x,y);ink.lineTo(x1,y1);ink.lineTo(x2,y2);ink.closePath();
+   ink.fillStyle=g;ink.fill();ink.strokeStyle=light>.5?'#204475':'#c7ebff';ink.stroke();
   });
  }
  let seed=607;
@@ -1012,13 +1162,19 @@ function createFlight(canvas, wake, landscape) {
  }
  function resize(){
   w=wake.clientWidth;h=wake.clientHeight;
-  span=min(w*.62,h*(w<690?.4:.49));
+  viewport=ribbon.clientWidth;surface=ribbon.clientHeight;
+  span=min(w*.62,h*(w<690 ? .4 : .49));
   dpr=min(devicePixelRatio,2,2100/w,1950/h);
-  for(const c of [canvas,wake]){
-   c.width=Math.round(w*dpr);c.height=Math.round(c.clientHeight*dpr);
+  planeBox=Math.ceil(max(span*1.74, min(viewport*.75,900)));
+  canvas.style.width=canvas.style.height=planeBox+'px';
+  canvas.width=canvas.height=Math.round(planeBox*min(2,Math.max(dpr,1.35)));
+  for(const c of [ribbon,wake]){
+   c.width=Math.round(c.clientWidth*dpr);c.height=Math.round(c.clientHeight*dpr);
   }
   ctx.setTransform(dpr,0,0,dpr,0,0);
-  waterline=h*(w<690?.425:.49);
+  ink.setTransform(dpr,0,0,dpr,0,0);
+  waterline=h*(w<690 ? .425 : .49);
+  traces.length=0;
  }
  function ripple(t,x,amplitude){
   if(!landscape.naturalWidth)return;
@@ -1094,15 +1250,17 @@ function createFlight(canvas, wake, landscape) {
   if(sparks.length>160)sparks.splice(0,sparks.length-160);
   lastPoint={x,y,t};
  }
- function draw(t,entry,scroll,px,py,exit){
+ function draw(t,p,entry,px,py,exit,scroll,paused){
   const approach=(1-entry)**3,depart=exit**2;
   const rise=sin(t*1.22), bank=sin(t*.83);
-  const size=landing?span*(1.04-.93*approach):span*(1+.012*rise-.51*approach+scroll*1.4-depart*.52);
-  const x=landing?w*(.512-.5*approach):w*.502+span*(.025*bank+.073*px)-approach*(span+w*.5)+w*(depart+.78*scroll**1.6);
-  const y=landing?h*(.36+.24*approach):waterline-span*(.393-.024*rise-.046*py-.19*approach)-h*(.41*depart+.48*scroll);
-  const angle=.022*rise+.045*py+.13*approach-.21*depart-.22*scroll;
-  const roll=.124*bank+.185*px-.11*py-.37*approach-.88*scroll-.42*depart+.39*sin(entry*6.28)*(1-entry);
-  const yaw=.065*cos(t*.72)+px*.14+.23*scroll;
+  const sway=p.home;
+  const drift=paused?0:min(p.size*.024,4);
+  const x=p.x+(span*(.025*bank+.073*px)-approach*(span+w*.5)+w*depart)*sway;
+  const y=p.y+(span*(.024*rise+.046*py+.19*approach)-h*.41*depart)*sway+drift*rise*(1-sway);
+  const size=p.size*(1+(.012*rise-.51*approach-depart*.52)*sway);
+  const angle=p.angle+.022*rise+(.045*py+.13*approach-.21*depart)*sway;
+  const roll=p.roll+.124*bank+(.185*px-.11*py-.37*approach-.42*depart+.39*sin(entry*6.28)*(1-entry))*sway;
+  const yaw=p.yaw+.065*cos(t*.72)+px*.14*sway;
   const points=vertices.map(([u,v,z])=>{
    const along=.876*u-.482*v, across=.482*u+.876*v;
    const side=across*cos(roll)-z*sin(roll),depth=across*sin(roll)+z*cos(roll);
@@ -1111,9 +1269,10 @@ function createFlight(canvas, wake, landscape) {
    const k=size*focal/(focal-Z);
    return [x+k*(X*cos(angle)-dy*sin(angle)),y+k*(X*sin(angle)+dy*cos(angle)),Z];
   });
-  const visibility=max(0,1-scroll*1.85-depart-approach);
+  const visibility=max(0,p.home-depart-approach);
+  if(p.home>0){
   ctx.clearRect(0,0,w,h);
-  if(!landing)ripple(t,x,visibility);
+  ripple(t,x,visibility);
   ctx.save();ctx.globalCompositeOperation='lighter';
   if(sparks.length){
    sparks=sparks.filter(p=>t-p[2]<.65);
@@ -1131,90 +1290,401 @@ function createFlight(canvas, wake, landscape) {
    ctx.fillStyle='#d6ecff';const s=.35+1.33*c**4;
    ctx.fillRect(sx,sy,s,s);if(d>.956)glow(sx,sy,5,.75);
   }
-  ctx.globalAlpha=visibility;
-  glow(x,y,size*.71,.26,.73);
-  for(const [i,r] of [[1,.13],[0,.17],[4,.3],[5,.16],[3,.08]]){
-   const [a,b]=points[i];glow(a,b,size*r,.35);
-  }
-  const [nx,ny]=points[0];
-  const glint=.5+.4*cos(t*1.65);
-  glow(nx,ny,size*.16,glint,.02);glow(nx,ny,size*.033,glint);
   ctx.restore();
   if(visibility>.01) stream(t,points,size,visibility);
-  if(paint)paint(points,.085*bank+.17*px-.1*py+.42*scroll,size);
-  else silver(points);
+  }
+  ink.clearRect(0,0,viewport,surface);
+  const [nx,ny]=points[0];
+  const glint=.5+.4*cos(t*1.65);
+  ink.save();
+  ink.globalCompositeOperation='lighter';
+  function shine(a,b,r,opacity,aspect=1){
+   ink.save();ink.translate(a,b);ink.scale(1,aspect);
+   const g=ink.createRadialGradient(0,0,0,0,0,r);
+   g.addColorStop(0,'rgba(226,247,255,'+opacity+')');
+   g.addColorStop(.24,'rgba(147,204,255,'+opacity*.55+')');
+   g.addColorStop(1,'rgba(57,128,255,0)');
+   ink.fillStyle=g;ink.fillRect(-r,-r,r*2,r*2);ink.restore();
+  }
+  ink.globalAlpha=1-p.day;
+  shine(x,y,size*.71,.26,.73);
+  for(const [i,r] of [[1,.13],[0,.17],[4,.3],[5,.16],[3,.08]]){
+   const [a,b]=points[i];shine(a,b,size*r,.35);
+  }
+  shine(nx,ny,size*.16,glint,.02);shine(nx,ny,size*.033,glint);
+  ink.restore();
+  // Keep the wake in page coordinates. It leaves with the page on a fast flick.
+  if(!paused&&p.home<.98){
+   const tail=points[2],prev=traces.at(-1);
+   if(prev&&Math.abs(scroll-prev.s)>surface*.52)traces.length=0;
+   if(!prev||Math.abs(scroll-prev.s)>.9){
+    traces.push({x:tail[0],y:tail[1]+scroll,s:scroll,t});
+   }
+   while(traces.length>60||(traces.length&&t-traces[0].t>1.18))traces.shift();
+   if(traces.length){
+    const flight=traces.concat({x:tail[0],y:tail[1]+scroll,t});
+    ink.save();
+    ink.globalCompositeOperation=p.day>.5?'source-over':'lighter';
+    const color=p.day>.5?'#3475bb':'#93ceff';
+    ink.lineCap='round';ink.strokeStyle=ink.fillStyle=color;
+    for(let i=1;i<flight.length;i++){
+     const a=flight[i-1],b=flight[i],age=t-a.t;
+     const opacity=(1-age/1.2)**2;
+     const dx=b.x-a.x,dy=b.y-a.y,len=max(1,Math.hypot(dx,dy));
+     if(len>viewport*.28)continue;
+     for(let k=-1;k<=1;k++){
+      const offset=k*age*min(15,size*.14);
+      ink.globalAlpha=opacity*(k ? .15:.53);
+      ink.lineWidth=k ? .62:1.16;
+      ink.beginPath();ink.moveTo(a.x+dy/len*offset,a.y-scroll-dx/len*offset);
+      ink.lineTo(b.x+dy/len*offset,b.y-scroll-dx/len*offset);ink.stroke();
+     }
+     for(let j=0;j<4;j++){
+      const [u,v,z]=dust[(Math.floor(a.t*80)+j)%dust.length];
+      ink.globalAlpha=opacity*(.36+v*.45);
+      ink.fillRect(a.x+u*dx+(v-.5)*age*54,a.y+u*dy-scroll+(z-.5)*age*55,.6+z*1.45,.6+z*1.45);
+     }
+    }
+    ink.restore();
+   }
+  }else traces.length=0;
+  if(p.day>.03){
+   ink.save();
+   ink.translate(x,y+size*.095);ink.scale(1,.54);
+   const g=ink.createRadialGradient(0,0,0,0,0,size*.65);
+   g.addColorStop(0,'rgba(32,81,147,'+p.day*.27+')');
+   g.addColorStop(1,'rgba(51,112,189,0)');
+   ink.fillStyle=g;ink.fillRect(-size,-size,size*2,size*2);ink.restore();
+  }
+  canvas.style.transform='translate3d('+(x-planeBox/2)+'px,'+(y-planeBox/2)+'px,0)';
+  canvas.dataset.x=x.toFixed(1);canvas.dataset.y=y.toFixed(1);canvas.dataset.span=size.toFixed(1);
+  if(paint)paint(points,.085*bank+sway*(.17*px-.1*py)+.19*roll-.12*yaw,size,x,y,p.day);
+  else silver(points,p.day);
  }
- return {resize,draw,trail,clear(){sparks=[];lastPoint=null}};
+ return {resize,draw,trail,clear(){sparks=[];lastPoint=null;traces.length=0}};
+}
+
+// Distances are page pixels. Cross open spaces slowly, bank past copy in the margins.
+// Reading the real layout keeps turns attached to the content after a tab/FAQ change.
+function flightPath(width,height,heroHeight){
+ const w=width,h=height,phone=w<=760,small=w<690;
+ const {min,max,PI}=Math;
+ const clamp=x=>max(0,min(1,x));
+ const mix=(a,b,f)=>a+(b-a)*f;
+ const ordered=[];
+ const pageEnd=Math.max(0,document.documentElement.scrollHeight-h);
+ const box=element=>{
+  const el=typeof element==='string'?$(element):element;
+  // Offset coordinates exclude cinematic scroll and hover transforms.
+  let top=0,left=0;
+  for(let n=el;n;n=n.offsetParent){top+=n.offsetTop;left+=n.offsetLeft}
+  return {top,left,width:el.offsetWidth,height:el.offsetHeight,bottom:top+el.offsetHeight};
+ };
+ const works=box('#works'),gallery=all('.case').map(box);
+ const sketch=box('.sketch'),prices=box('#services'),demo=box('#demo');
+ const process=box('#process'),faq=box('#faq'),foot=box('#contact');
+ const span=min(w*.62,heroHeight*(small?.4:.49));
+ const restY=heroHeight*(small?.425:.49)-span*.393;
+ const rail=phone?min(27,w*.061):min(90,max(20,works.left*.49));
+ const smallSpan=phone?min(45,rail*1.72):min(145,rail*1.62);
+ const edge=side=>side===1?w-rail:rail;
+ const cruise=phone?.49:.5;
+ // Every key contains scroll distance, camera-space center, wingspan,
+ // heading, bank about the fold, yaw toward camera and daylight exposure.
+ function key(s,x,y,size,angle,roll,yaw,day){
+  ordered.push({s,x,y,size,angle,roll,yaw,day});
+ }
+ const depart=works.top-h*cruise;
+ key(0,w*.502,restY,span,0,0,0,0);
+ key(depart*.19,w*.62,heroHeight*.253,min(span*1.074,w*.58),.22,-.38,-.22,0);
+ key(depart*.4,w*.773,h*.30,min(span*.77,w*.31),1.08,-.83,-.44,0);
+ // Bank over the lake, pass close to the camera and dive toward the first spread.
+ key(depart*.515,w*.822,h*.342,min(span*.46,w*.19),1.81,.26,.23,0);
+ key(depart*.62,w*.635,h*.388,min(w*.32,h*.35),3.49,-.29,-.15,.04);
+ key(depart*.745,w*.386,h*.324,min(w*(phone?.64:.46),h*.55),3.76,-.55,-.24,.09);
+ key(depart*.855,w*.466,h*.235,min(w*.43,h*.39),2.34,.4,.66,.23);
+ key(depart*.96,w*.728,h*.31,min(w*.25,h*.28),.48,-.39,.12,.58);
+ key(depart+h*.085,edge(1),h*.48,smallSpan,2.09,-.08,-.23,1);
+
+ let side=1;
+ function bridge(y,gap,radius,halfTime,startDay=1,endDay=1){
+  const at=y-h*cruise;
+  const half=min(h*.234,halfTime,(at-ordered.at(-1).s)*.65);
+  if(half<10)return;
+  const toLeft=side===1;
+  const reach=min(radius,gap*1.15,w*.372,h*.37);
+  const mid=(startDay+endDay)*.5;
+  const face=toLeft?PI+.54:.54;
+  const high=toLeft?1:-1;
+  const ey=h*cruise;
+  key(at-half,edge(side),ey+half,smallSpan,2.12,-high*.16,.09,startDay);
+  key(at-half*.6,w*(toLeft?.82:.18),ey+half*.6+gap*.035,reach*.59,face-high*.21,-high*.67,.38,mid);
+  key(at,w*.5,ey-gap*.026,reach,face+high*.062,high*.14,-.26,mid);
+  key(at+half*.6,w*(toLeft?.18:.82),ey-half*.6,reach*.65,face+high*.15,high*.54,-.48,endDay);
+  side*=-1;
+  key(at+half,edge(side),ey-half,smallSpan,2.10,high*.18,-.21,endDay);
+ }
+ function between(a,b,r,half,from=1,to=1){
+  bridge((a+b)*.5,b-a,r,half,from,to);
+ }
+ // The three projects alternate sides with the plane.
+ const heading=box('#works .section-top');
+ between(heading.bottom,gallery[0].top,w*.17,heading.height*.82);
+ gallery.forEach((card,i)=>{
+  const at=(card.top+card.bottom)*.5-h*cruise;
+  const pad=phone?0:min(37,w*.019);
+  key(at,edge(side)-side*pad,h*.47,smallSpan+(phone?0:pad*1.85),1.81,side*.54,.17,1);
+  const next=gallery[i+1];
+  if(next)between(card.bottom,next.top,w*.19,card.height*.43);
+ });
+ const review=box('.review-link');
+ // Stay beside the last example until the link, then sweep across the sketch.
+ const sketchCopy=box('.sketch .wrap');
+ between(review.bottom,sketchCopy.top,w*.226,sketch.height*.5);
+ const priceTitle=box('#services .section-top');
+ between(sketchCopy.bottom,priceTitle.top,w*.20,sketch.height*.46);
+ const current=$('[role=tabpanel]:not([hidden])');
+ const cards=[...current.querySelectorAll('.plan')].map(box);
+ const directory=box('.destinations');
+ if(phone&&cards.length){
+  // On narrow screens the tariff cards form a vertical deck.
+  for(let i=1;i<cards.length;i++)between(cards[i-1].bottom,cards[i].top,126,126);
+ }else if(!phone){
+  // Keep the plane above the features and buttons as the cards open.
+  between(priceTitle.bottom,(cards[0]||box(current.firstElementChild)).top,w*.119,128);
+ }
+ between(box('.fine').bottom,directory.top,w*.16,156);
+ // A second dive out of daylight, with a shallower bank over the chat.
+ const demoText=box('.demo-info'),chat=box('.chat');
+ const nightStart=min(demoText.top,chat.top);
+ between(directory.bottom,nightStart,w*.235, min(242,directory.height*1.35),1,0);
+ if(phone)between(demoText.bottom,chat.top,130,148,0,0);
+ const nightEnd=max(demoText.bottom,chat.bottom);
+ const startSteps=box('#process h2');
+ if(side===1)between(nightEnd,startSteps.top,w*.19,phone?74:118,0,1);
+ // A broad descending S in the open column alongside the project stages.
+ const question=box('#faq h2');
+ const finishY=phone?box('.footer-copy h2').top-foot.top:foot.height*.36;
+ const endX=phone?w*.5:w*.766;
+ const endSize=phone?min(w*.42,finishY*1.04):min(w*.315,foot.height*.51,h*.54);
+ const endY=max(endSize*.39,foot.top-pageEnd+(phone?finishY*.51:finishY));
+ const finalApproach=foot.top-h*.5;
+ const floor=phone?min(finalApproach,pageEnd-min(finishY,h*.24)):min(finalApproach,pageEnd-min(foot.height*.38,h*.46));
+ if(phone){
+  between(startSteps.bottom,box('.steps').top,110,110);
+  between(box('.steps').bottom,question.top,135,163);
+ }else{
+  const left=works.left,room=box('.steps').left-left;
+  const qExit=min(question.bottom-h*.5+44,floor-122);
+  const qEntry=min(question.top-h*.5-44,qExit-94);
+  const open=min((startSteps.bottom+faq.top)*.5-h*.5,qEntry-110);
+  key(startSteps.bottom-h*.5+44,edge(-1),h*.5,smallSpan*.85,1.95,-.29,-.15,1);
+  key(open,left+room*.44,h*.48,min(room*.61,h*.32),.25,-.32,-.4,1);
+  key(qEntry,edge(-1),question.top-qEntry-44,smallSpan,2.68,.49,.5,1);
+  key(qExit,edge(-1),question.bottom-qExit+44,smallSpan*.87,2.06,.07,-.32,1);
+  const turn=(qExit+floor)/2;
+  key(turn,left+room*.39,(question.bottom+foot.top)*.5-turn,min(room*.5,(foot.top-question.bottom)*.54),1.09,-.58,.22,1);
+ }
+ // On tall screens the last turn begins earlier, entirely above the contact copy.
+ while(ordered.length>2&&ordered.at(-1).s>=floor)ordered.pop();
+ if(phone){
+  key(floor,edge(side),foot.top-floor+finishY*.25,smallSpan,side>0?3.14:1.75,-.26,-.2,.3);
+ }else{
+  const crossing=mix(floor,pageEnd,.54);
+  key(floor,w*.343,foot.top-floor-32,min(foot.height*.21,w*.116),.84,.58,-.38,.85);
+  key(crossing,w*.717,foot.top-crossing+4,min(128,endSize*.46),.58,-.43,.34,.33);
+ }
+ key(pageEnd,endX,endY,endSize,.02,.025,.02,0);
+ const keys=ordered.sort((a,b)=>a.s-b.s).filter((k,i,a)=>!i||k.s>a[i-1].s+.1);
+ // Shape-preserving Hermite tangents prevent overshoot into the adjacent columns.
+ const fields=['x','y','size','angle','roll','yaw','day'];
+ const tangents=keys.map((k,i)=>{
+  const a=keys[i-1],b=keys[i+1],m={};
+  for(const field of fields){
+   const left=a?(k[field]-a[field])/(k.s-a.s):0,right=b?(b[field]-k[field])/(b.s-k.s):0;
+   m[field]=left*right<=0?0:2*left*right/(left+right);
+  }
+  return m;
+ });
+ function sample(distance){
+  const s=max(0,min(pageEnd,distance));
+  let i=1;
+  while(i<keys.length-1&&keys[i].s<s)i++;
+  const a=keys[i-1],b=keys[i],d=b.s-a.s,u=clamp((s-a.s)/d);
+  const p={};
+  for(const field of fields){
+   p[field]=mix(a[field],b[field],u*u*(3-2*u))+d*u*(1-u)*((1-u)*tangents[i-1][field]-u*tangents[i][field]);
+  }
+  p.home=clamp(1-s/(depart*.74));
+  p.end=clamp(1-(pageEnd-s)/max(1,pageEnd-floor));
+  return p;
+ }
+ return {sample,depart,pageEnd,works,sketch,prices,demo,process,faq,foot};
 }
 
 (()=>{
  const reduce=matchMedia('(prefers-reduced-motion: reduce)'),root=document.documentElement;
- const hero=$('.hero'),sky=$('.sky'),lake=$('.fjord'),opening=$('.opening');
- const controls=$('.controls'),toggle=$('#motion'),replay=$('#replay');
- const flight=createFlight($('.flight'),$('.wake'),lake);
+ const hero=$('.hero'),sky=$('.sky'),lake=$('.fjord'),opening=$('.opening'),horizon=$('.horizon');
+ const controls=$('.controls'),toggle=$('#motion'),replay=$('#replay'),ribbon=$('.ribbon');
+ const flight=createFlight($('.flight'),$('.wake'),lake,ribbon);
  if(!flight)return;
- const harbor=$('.return');
- let landing=null,arrived=0,below=false;
- let paused=reduce.matches,top=true,frame=0,last=0;
- let t=0,start=0,depart=-1,px=0,py=0,mx=0,my=0,progress=0;
+ const middle=$('.midnight'),footer=$('#contact'),sketch=$('.sketch'),panels=all('[role=tabpanel]');
  const clamp=x=>Math.min(1,Math.max(0,x));
- function arrive(){
-  if(!harbor.clientWidth)return;
-  if(!landing){
-   const [light,mesh]=harbor.children;
-   landing=createFlight(mesh,light);
+ const smooth=x=>{x=clamp(x);return x*x*(3-2*x)};
+ const mix=(a,b,f)=>a+(b-a)*f;
+ let paused=reduce.matches,dirty=true,frame=0,last=0,route=null,resize=true;
+ let t=0,start=0,depart=-1,px=0,py=0,mx=0,my=0,guide=scrollY,lastScroll=-1;
+ let w=0,h=0,stages=[],lastEffect=-1;
+ const visible=()=>!document.hidden&&!document.querySelector('dialog[open]');
+ function measure(){
+  w=ribbon.clientWidth;h=ribbon.clientHeight;
+  if(resize){flight.resize();resize=false}
+  route=flightPath(w,h,hero.offsetHeight);
+  stages=[];
+  for(const [selector,type] of [
+   ['.portfolio .section-top,.sketch .wrap,.rates .section-top,.destinations','title'],
+   ['.preview','spread'],['.case .caption,.case>p','copy'],['.plan','plan'],
+   ['.demo-info,.process h2,.faq h2,.footer-copy','intro'],
+   ['.chat','chat'],['.steps article','step'],['.faq details,.rows button','row']
+  ]){
+   for(const el of all(selector)){
+    if(!el.offsetHeight)continue;
+    let top=0;
+    for(let n=el;n;n=n.offsetParent)top+=n.offsetTop;
+    const index=[...el.parentElement.children].indexOf(el);
+    const parity=type==='spread'?all('.case').indexOf(el.closest('.case')):index;
+    stages.push({el,type,top,height:el.offsetHeight,index,sign:parity%2?-1:1,stamp:null});
+   }
   }
-  if(!landing)return;
-  landing.resize();arrived=performance.now();
-  landing.draw(2.5,1,0,0,0,0);
-  wake();
+  dirty=false;lastEffect=-1;
  }
- function render(force=false){
-  const scroll=paused?0:clamp(scrollY/(hero.offsetHeight*.89));
-  progress+=(scroll-progress)*(force?1:.17);
-  px+=(mx-px)*.055;py+=(my-py)*.055;
-  const exit=(paused||depart<0)?0:clamp((t-depart)/.72);
-  if(exit===1){depart=-1;start=t}
-  const camera=progress**1.5;
-  flight.draw(t,paused?1:clamp((t-start)/1.85),progress,px,py,exit===1?0:exit);
-  sky.style.transform='scale('+(1.014+1.6*camera)+') translate('+(-px*.43)+'%,'+(-py*.32-2.6*camera)+'%)';
-  opening.style.transform='translateY('+(-progress*24)+'%)';
+ function clean(){
+  for(const {el} of stages){
+   for(const prop of ['transform','opacity','clip-path','--sheen','--beam','--travel'])el.style.removeProperty(prop);
+  }
+  for(const el of [hero,sky,opening,horizon,sketch,middle,footer]){
+   for(const prop of ['transform','opacity','clip-path','pointer-events','--dawn','--mist','--dissolve','--light-x','--lake-y','--lake-scale'])el.style.removeProperty(prop);
+  }
+ }
+ function advance(s,p){
+  // A continuous, reversible timeline. Native scrolling, keys and anchors are untouched.
+  if(Math.abs(s-lastEffect)<.05)return;
+  lastEffect=s;
+  const phase=s/route.depart;
+  const skyLight=smooth((phase-.08)/.65)*(1-smooth((phase-.73)/.4));
+  const dissolve=smooth((phase-.65)/.57);
+  hero.style.setProperty('--dawn',skyLight.toFixed(3));
+  hero.style.setProperty('--mist',smooth((phase-.34)/.22).toFixed(3));
+  hero.style.setProperty('--dissolve',dissolve.toFixed(3));
+  const leave=smooth((phase-.39)/.22);
+  opening.style.transform='perspective(1100px) translate3d(0,'+(-leave*27)+'%, '+(leave*110)+'px)';
+  opening.style.opacity=1-leave;
+  const dim=smooth((phase-.3)/.19);
+  horizon.style.opacity=1-dim;
+  opening.style.pointerEvents=leave>.94?'none':'';
+  horizon.style.pointerEvents=dim>.94?'none':'';
+  const x=p.x/w*100+'%';
+  sketch.style.setProperty('--light-x',x);
+  middle.style.setProperty('--light-x',x);
+  const position=(s+h-route.demo.top)/(h+route.demo.height);
+  const center=clamp(position)*2-1;
+  middle.style.setProperty('--lake-y',(center*4.8)+'%');
+  middle.style.setProperty('--lake-scale',1.04+center*center*.22);
+  const frameIn=1-smooth(position/.2),frameOut=smooth((position-.8)/.2);
+  middle.style.clipPath='inset(0 '+((frameIn+frameOut)*8)+'% round '+((frameIn+frameOut)*84)+'px)';
+  const arrive=smooth((s+h-route.foot.top)/Math.min(h,route.foot.height));
+  const framing=1-smooth((s+h-route.foot.top)/Math.min(h*.38,route.foot.height*.47));
+  footer.style.setProperty('--lake-scale',1+(1-arrive)*.38);
+  footer.style.clipPath='inset(0 '+(11*framing)+'% 0 round '+(95*framing)+'px '+(95*framing)+'px 0 0)';
+  for(const stage of stages){
+   const {el,type,top,height,index,sign}=stage;
+   const into=s+h-top;
+   const progress=clamp(into/(height+h));
+   const stamp=Math.round(progress*1500);
+   if(stamp===stage.stamp)continue;
+   stage.stamp=stamp;
+   const delay=type==='plan'&&w>760?index*24:0;
+   const enter=smooth((into-delay)/Math.min(h*.38,height*.49+124));
+   const leave=smooth((s-top+Math.min(height*.52,190))/Math.min(height*.62+6,200));
+   const before=1-enter,after=leave;
+   // Focus and direct section links always reveal the final target.
+   if(el.matches(':focus-within')||el===document.activeElement){
+    el.style.removeProperty('transform');el.style.removeProperty('opacity');el.style.removeProperty('clip-path');el.style.removeProperty('--beam');continue;
+   }
+   if(type==='spread'||type==='plan'||type==='chat'){
+    el.style.setProperty('--beam',Math.sin(enter*Math.PI).toFixed(3));
+    el.style.setProperty('--sheen',(100-enter*100)+'%');
+   }
+   if(type==='spread'){
+    const depth=before-after;
+    el.style.transform='perspective(1550px) translateY('+(39*depth)+'px) rotateX('+(depth*13)+'deg) rotateY('+(sign*depth*17)+'deg) scale('+(1-.15*(before+after))+')';
+    el.style.clipPath='inset(0 '+(before*9)+'% round '+(before*32)+'px)';
+   }else if(type==='plan'){
+    el.style.transform='translate3d(0,'+(before*40)+'px,'+(-before*85)+'px) rotateX('+(before*25)+'deg) rotateY('+(sign*before*7)+'deg)';
+   }else if(type==='chat'){
+    const orbit=before-after;
+    el.style.transform='perspective(1300px) translateY('+(orbit*51)+'px) rotateX('+(orbit*11)+'deg) rotateY('+(orbit*-22)+'deg) rotateZ('+(orbit*4)+'deg) scale('+(1-(before+after)*.12)+')';
+   }else if(type==='step'){
+    el.style.setProperty('--travel',smooth((into-h*.16)/(height+h*.26)).toFixed(3));
+    el.style.transform='perspective(900px) translateY('+(before*24)+'px) rotateX('+(before*13)+'deg)';
+   }else if(type==='row'){
+    el.style.transform='translateY('+before*14+'px)';
+   }else{
+    el.style.transform='perspective(1200px) translateY('+(before*34)+'px) rotateX('+(before*15)+'deg) scale('+(1-before*.038)+')';
+   }
+   el.style.opacity=.17+.83*enter;
+  }
+ }
+ function render(force=false,dt=.016){
+  if(dirty)measure();
+  const actual=Math.min(route.pageEnd,Math.max(0,scrollY));
+  const diff=actual-guide;
+  // A small bounded lag softens mouse wheels without detaching from the layout.
+  guide=force||Math.abs(diff)<.25?actual:actual-Math.sign(diff)*Math.min(w>760?68:42,Math.abs(diff)*Math.exp(-dt*14));
+  if(actual!==lastScroll){lastScroll=actual;if(actual>20){start=t-3;depart=-1}}
+  const p=route.sample(paused?0:guide);
+  const inward=1-Math.exp(-dt*4);
+  px+=(mx-px)*inward;py+=(my-py)*inward;
+  let exit=depart<0?0:clamp((t-depart)/.72);
+  if(exit===1){depart=-1;start=t;exit=0}
+  const camera=smooth(guide/(route.depart*1.1));
+  if(!paused){
+   advance(guide,p);
+   if(guide<route.works.top){
+    sky.style.transform='scale('+(1.014+1.23*camera)+') translate('+(-px*.43)+'%,'+(-py*.32-2.6*camera)+'%)';
+   }
+  }
+  flight.draw(t,p,paused?1:clamp((t-start)/1.85),px,py,exit,guide,paused);
  }
  function loop(now){
   frame=0;
-  if(paused||document.hidden||document.querySelector('dialog[open]')){last=0;return}
-  if(!top){
-   last=0;
-   if(below&&landing){
-    const elapsed=Math.min(2.5,(now-arrived)/1000);
-    landing.draw(elapsed,elapsed/2.5,0,0,0,0);
-    if(elapsed<2.5)wake();
-   }
-   return;
-  }
-  if(!last||now-last>=1000/62){
-   if(last)t+=Math.min(.22,(now-last)/1000);
-   last=now;render();
+  if(paused||!visible()){last=0;return}
+  const dt=last?Math.min(.22,(now-last)/1000):1/60;
+  const idle=guide>route?.works.top&&Math.abs(scrollY-guide)<.25;
+  if(!last||dirty||dt>=1/(idle?31:62)){
+   last=now;t+=dt;render(false,dt);
   }
   wake();
  }
  function wake(){if(!frame&&!paused)frame=requestAnimationFrame(loop)}
- function size(){flight.resize();render(true)}
- function state(stop){
+ function invalidate(){dirty=true;wake()}
+ function size(){resize=dirty=true;if(paused)render(true);else wake()}
+ function state(stop,initial=false){
   paused=stop;
   root.classList.toggle('still',paused);
+  root.classList.toggle('flying',!paused);
   toggle.title=paused?'Включить анимацию':'Остановить анимацию';
   toggle.setAttribute('aria-label',toggle.title);
   if(paused){
-   (document.getAnimations?.()||[]).filter(a=>a.id==='luma').forEach(a=>a.cancel());
-   depart=-1;mx=my=px=py=0;last=0;flight.clear();
-   if(below)arrive();
+   clean();depart=-1;mx=my=px=py=0;last=0;flight.clear();
    all('.preview').forEach(clearTilt);
   }
-  start=t-2;render(true);wake();
+  if(!initial)start=t-2;
+  dirty=resize=true;render(true);wake();
  }
  toggle.onclick=()=>state(!paused);
  replay.onclick=()=>{
+  if(scrollY>5)scrollTo({top:0,behavior:'instant'});
   if(paused)state(false);
   if(depart<0&&t-start>.65)depart=t;
   else if(depart<0)start=t;
@@ -1222,12 +1692,12 @@ function createFlight(canvas, wake, landscape) {
  hero.addEventListener('pointermove',e=>{
   if(paused||e.pointerType!=='mouse')return;
   const rect=hero.getBoundingClientRect(),y=e.clientY-rect.top;
-  mx=e.clientX/innerWidth*2-1;my=y/rect.height*2-1;
-  if(y<rect.height*.5&&progress<.03)flight.trail(e.clientX,y,t);
+  mx=e.clientX/w*2-1;my=y/rect.height*2-1;
+  if(y<rect.height*.5&&guide<24)flight.trail(e.clientX,y,t);
  });
  hero.onpointerleave=()=>{mx=my=0};
  document.addEventListener('visibilitychange',wake);
- all('dialog').forEach(d=>d.addEventListener('close',wake));
+ all('dialog').forEach(d=>d.addEventListener('close',invalidate));
  reduce.addEventListener('change',()=>state(reduce.matches));
  function clearTilt(tile){tile.style.removeProperty('--tilt');tile.style.removeProperty('--pan')}
  if(matchMedia('(hover:hover) and (pointer:fine)').matches){
@@ -1242,36 +1712,20 @@ function createFlight(canvas, wake, landscape) {
    tile.addEventListener('pointerleave',()=>clearTilt(tile));
   });
  }
- if('IntersectionObserver' in window){
-  const scene=new IntersectionObserver(([e])=>{top=e.isIntersecting;wake()});
-  scene.observe(hero);
-  new IntersectionObserver(([e])=>{
-   below=e.isIntersecting;if(below)arrive();
-  }).observe(harbor);
-  const appear=new IntersectionObserver(entries=>{
-   entries.forEach(({target:el,isIntersecting})=>{
-    if(!isIntersecting)return;
-    appear.unobserve(el);
-    if(paused||!el.animate)return;
-    const siblings=[...el.parentElement.children].filter(c=>c.tagName===el.tagName);
-    const delay=innerWidth>760?Math.max(0,siblings.indexOf(el))*72:0;
-    const preview=el.classList.contains('preview');
-    const from=preview?{clipPath:'inset(5% 13%)',transform:'perspective(1100px) rotateX(10deg) scale(.91)'}:{opacity:.12,transform:'translateY(38px)'};
-    const to=preview?{clipPath:'inset(0% 0%)',transform:'perspective(1100px) rotateX(0) scale(1)'}:{opacity:1,transform:'translateY(0)'};
-    el.animate([from,to],{id:'luma',duration:preview?1300:750,delay,fill:'backwards',easing:'cubic-bezier(.16,.76,.22,1)'});
-   });
-  },{rootMargin:'0px 0px -24px'});
-  all('.section-top,.plan,.preview,.caption,.case p,.sketch .wrap,.demo-info,.chat,.process h2,.steps article,.faq h2,.faq details,.footer-copy').forEach(el=>appear.observe(el));
- }
  if('ResizeObserver' in window){
-  new ResizeObserver(size).observe(hero);
-  new ResizeObserver(()=>{if(below)arrive()}).observe(harbor);
- }
- else window.addEventListener('resize',size);
+  const scene=new ResizeObserver(size);
+  scene.observe(hero);scene.observe(ribbon);
+  const observer=new ResizeObserver(invalidate);
+  all('.case,.sketch,.rates,.demo,.process,.faq,footer,.section-top,.steps,.plans,.rows,.destinations').forEach(el=>observer.observe(el));
+ }else window.addEventListener('resize',size);
+ const selection=new MutationObserver(invalidate);
+ panels.forEach(panel=>selection.observe(panel,{attributes:true,attributeFilter:['hidden']}));
+ document.addEventListener('focusin',invalidate);
+ document.addEventListener('focusout',invalidate);
+ document.fonts?.ready.then(size);
  lake.addEventListener('load',size);
  controls.hidden=false;
- if(paused)state(true);
- size();wake();
+ state(paused,true);
 })();
 
 (()=>{
