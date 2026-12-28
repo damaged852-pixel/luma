@@ -924,7 +924,7 @@ body:has(dialog[open]) .voyage{visibility:hidden}
 </script>
 
 <script>const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)];
-const menu=$('#menu'),nav=$('#nav');
+const menu=$('#menu'),nav=$('#nav'); let copyTimer;
 function toggleMenu(open){nav.classList.toggle('open',open);menu.setAttribute('aria-expanded',open)}
 menu.onclick=()=>{toggleMenu(!nav.classList.contains('open'));if(nav.classList.contains('open'))nav.querySelector('a').focus({preventScroll:true})};
 document.addEventListener('focusin',e=>{if(nav.classList.contains('open')&&!nav.contains(e.target)&&e.target!==menu)toggleMenu(false)});
@@ -964,7 +964,7 @@ const brief=$('#brief'),task=$('#task'),choices=all('.choices button');
 let category='';
 function compose(){
  const intro=category==='Бесплатный эскиз первого экрана'?'Хочу получить бесплатный эскиз первого экрана сайта.':category&&category!=='Нужна консультация'?'Хочу обсудить проект «'+category+'».':'Помогите подобрать решение для моего проекта.';
- $('#send').href='https://t.me/luma_web?text='+encodeURIComponent('Богдан, здравствуйте! '+intro+(task.value.trim()?'\n'+task.value.trim():''));
+ $('#send').href='https://t.me/luma_web?text='+encodeURIComponent('Богдан, здравствуйте! '+intro+(Array.from(task.value.trim()).slice(0,2000).join('')?'\n'+Array.from(task.value.trim()).slice(0,2000).join(''):''));
 }
 function setSubject(s,locked){
  category=s;
@@ -986,7 +986,7 @@ choices.forEach(b=>b.onclick=()=>setSubject(b.textContent,false));task.oninput=c
 $('#copy').onclick=async()=>{
  const status=$('#status');
  try{await navigator.clipboard.writeText('@luma_web');status.textContent='Контакт скопирован'}catch{status.textContent='Telegram · @luma_web'}
- setTimeout(()=>status.textContent='',2600);
+ clearTimeout(copyTimer); copyTimer=setTimeout(()=>status.textContent='',2600);
 };
 
 const messages=$('#messages'),options=$('#options');
